@@ -200,11 +200,19 @@ def test_ask_200_attribute_template_without_llm(store: CorpusStore):
     assert body["footer"].startswith("Last updated from sources:")
 
 
-def test_ask_200_attribute_from_model(store: CorpusStore, caplog: pytest.LogCaptureFixture):
-    # Use the fact-row TER so the number guard passes against the live fixture.
+def test_ask_200_attribute_skips_llm_when_configured(
+    store: CorpusStore, caplog: pytest.LogCaptureFixture
+):
+    """Phase 10C: configured FakeLLM is not called for Path A attributes."""
+    from app.answer.llm import TokenUsage
+
     ter = store.facts_by_scheme["hdfc-mid-cap"].expense_ratio
-    sentence = f"HDFC Mid Cap Fund Direct Growth: the total expense ratio is {ter}."
-    llm = FakeLLMClient(sentences=[sentence])
+    llm = FakeLLMClient(
+        sentences=[f"should not appear {ter}"],
+        usage_per_call=TokenUsage(
+            prompt_tokens=50, completion_tokens=10, total_tokens=60
+        ),
+    )
     with _client(store, llm=llm) as client, caplog.at_level(logging.INFO, logger="app.ask"):
         resp = client.post(
             "/api/ask",
@@ -215,10 +223,37 @@ def test_ask_200_attribute_from_model(store: CorpusStore, caplog: pytest.LogCapt
     assert resp.status_code == 200
     body = resp.json()
     assert body["intent"] == "factual"
-    assert body["text"] == sentence
     assert ter in body["text"]
+    assert "HDFC Mid Cap Fund Direct Growth" in body["text"]
+    assert "sentence_source" not in body
+    assert "sentence_source=template" in caplog.text
+    assert "prompt_tokens=-" in caplog.text
+    assert llm.calls == []
+    assert "should not appear" not in caplog.text
+
+
+def test_ask_logs_token_usage_for_model_path(
+    store: CorpusStore, caplog: pytest.LogCaptureFixture
+):
+    from app.answer.llm import TokenUsage
+
+    llm = FakeLLMClient(
+        sentences=["The Scheme invests predominantly in mid-cap stocks."],
+        usage_per_call=TokenUsage(
+            prompt_tokens=200, completion_tokens=40, total_tokens=240
+        ),
+    )
+    with _client(store, llm=llm) as client, caplog.at_level(logging.INFO, logger="app.ask"):
+        resp = client.post(
+            "/api/ask",
+            json={"question": "What is the investment objective of HDFC Mid Cap?"},
+        )
+    assert resp.status_code == 200
     assert "sentence_source=model" in caplog.text
-    assert sentence not in caplog.text  # completion never logged
+    assert "prompt_tokens=200" in caplog.text
+    assert "completion_tokens=40" in caplog.text
+    assert "total_tokens=240" in caplog.text
+    assert len(llm.calls) == 1
 
 
 def test_ask_502_when_llm_missing_on_objective(store: CorpusStore):

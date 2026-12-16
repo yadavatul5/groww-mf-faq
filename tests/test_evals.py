@@ -7,6 +7,7 @@ import logging
 import pytest
 from fastapi.testclient import TestClient
 
+from app.answer.compose import EXAMPLES
 from app.answer.llm import FakeLLMClient, LLMTransportError
 from app.answer.service import answer_question
 from app.corpus.store import CorpusStore
@@ -242,7 +243,9 @@ def test_eval_v55_meta(eval_store: CorpusStore) -> None:
     body = resp.json()
     assert body["disclaimer"] == "Facts-only. No investment advice."
     assert "welcome" in body
-    assert len(body["examples"]) == 3
+    # Product contract: GET /api/meta returns the full EXAMPLES tuple (5 questions).
+    assert len(EXAMPLES) == 5
+    assert body["examples"] == list(EXAMPLES)
     assert len(body["schemes"]) == 5
     assert body.get("corpus_as_of")
 

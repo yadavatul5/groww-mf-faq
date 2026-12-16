@@ -48,3 +48,10 @@ def test_mid_cap_does_not_select_multi_or_large():
         "hdfc-mid-cap",
         "hdfc-multi-cap",
     ]
+
+
+def test_foreign_amc_suppresses_category_aliases():
+    assert match_schemes("SBI Small Cap", CATALOG) == []
+    assert match_schemes("Axis Mid Cap expense ratio", CATALOG) == []
+    # HDFC + foreign token still allows the HDFC alias.
+    assert match_schemes("HDFC Small Cap vs SBI", CATALOG) == ["hdfc-small-cap"]

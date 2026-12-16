@@ -75,7 +75,7 @@ flowchart LR
     Ingest --> ChromaDir[(data/chroma_db)]
     FactsCache --> Facts
     ChromaDir --> Chroma
-    AMC[HDFC AMC scheme pages] --> Ingest
+    Groww[Groww scheme pages] --> Ingest
     Official[SEBI and AMFI pages] --> Ingest
 ```
 
@@ -167,7 +167,7 @@ data/
 
 ### 6.1 Scheme registry
 
-Five schemes. The Groww URL is the registry key from the brief. The AMC URL is the only citable scheme source.
+Five schemes. The Groww URL is both the registry key from the brief and the citable scheme source.
 
 | `scheme_id` | Display name | Groww URL (fetch + cite) |
 | --- | --- | --- |
@@ -306,7 +306,8 @@ Supported factual targets:
 | `riskometer` | Riskometer, risk level | That scheme’s fact row |
 | `benchmark` | Benchmark, benchmark index | That scheme’s fact row |
 | `lock_in` | Lock-in of a named in-scope scheme | That scheme’s fact row |
-| `objective` | Investment objective, what the scheme invests in, scheme category | That scheme’s objective chunk |
+| `category` | Scheme category, fund category | That scheme’s fact row + `category` chunk |
+| `objective` | Investment objective, what the scheme invests in, trying to achieve | That scheme’s objective chunk |
 | `elss_lock_in` | ELSS lock-in when no in-scope scheme was named | `elss-lock-in` chunks |
 | `statements` | Capital-gains statement, account statement, CAS download | `capital-gains-statement` chunks |
 
@@ -372,30 +373,38 @@ If JSON parsing fails, retry once with a repair prompt that includes the parser 
 
 1. Run the privacy gate and the intent gate.
 2. On a refusal or a performance response, use the fixed copy in section 8. Attach the fixed citation for that path.
-3. On a factual path, retrieve one source and call the model.
-4. Run the guard in section 6.10.
-5. Join the surviving sentences with a space. That string is `text`.
-6. Set `citation.url` from the source row. Set `citation.label` from the source title.
-7. Set `footer` to `Last updated from sources: ` plus `as_of` rendered as `30 November 2026`.
-8. Set `disclaimer` to `Facts-only. No investment advice.`
+3. On a factual path, retrieve one source.
+4. **Template-first (Path A).** When the target is a canonical attribute with a fact-row value, build the answer from `template_sentence` and skip the model entirely — even if `LLM_API_KEY` is configured. This covers expense ratio, NAV, category, and the other structured attributes.
+5. **Model path (Path B / Path C).** For objective, holdings, sector allocation, and general-document questions, call the model, then run the guard in section 6.10.
+6. Join the surviving sentences with a space. That string is `text`.
+7. Set `citation.url` from the source row. Set `citation.label` from the source title.
+8. Set `footer` to `Last updated from sources: ` plus `as_of` rendered as `30 November 2026`.
+9. Set `disclaimer` to `Facts-only. No investment advice.`
 
-The model output is discarded when the guard fails. The user never sees a sentence the guard rejected.
+The model output is discarded when the guard fails. The user never sees a sentence the guard rejected. When Groq returns a `usage` object, prompt / completion / total token counts are recorded on the ask access log only (never with the question or completion text).
 
 ### 6.10 Guards
 
 **Sentence guard.** The JSON array must contain one to three items. Each item must be a single sentence. Empty strings are dropped. A fourth sentence is dropped rather than shown.
 
-**URL guard.** The joined text must contain no `http`, `www.`, or `.com` token. The response citation must be equal to the source URL chosen before the model call, and that URL must be on the allowlist.
+**URL guard.** The joined text must contain no `http`, `www.`, `.com`, `.in`, or `.org` token. The response citation must be equal to the source URL chosen before the model call, and that URL must be on the allowlist.
 
-**Number guard.** Every number in the joined text must appear in the source payload for this request.
+**Policy guard.** Generated answers must not introduce investment-advice or scheme-comparison phrasing (`should invest`, `recommend`, `better than`, and similar). The intent gate already refuses many of these in the question; this check catches the model inventing them.
 
-- Match digit sequences with an optional decimal part and an optional percent sign (`0.73`, `1.00%`, `100`, `3`).
+**Label grounding.** If the answer asserts a discrete riskometer-style label (`Very High`, `Low`, …), that same label must appear as a whole phrase in the retrieved SOURCE text.
+
+**Number guard.** Every number in the joined text must appear in the **relevant** source texts for this request.
+
+- Match digit sequences with optional currency (`₹`, `Rs`, `INR`), grouping commas (Western or Indian), an optional decimal part, and an optional percent sign. Unicode digits and common punctuation variants are normalized before compare.
 - Compare numerically, so `1%` equals `1.00%` and `100` equals `100.00`.
-- A number is allowed when the same numeric value appears in the fact row or in the passage.
+- Path A (canonical attribute): numbers may come from the fact-row fields for that attribute and from any attached passage.
+- Path B / Path C: numbers may come only from retrieved passages and the section `value` / category text — not from unrelated fact-row fields (so a holdings answer cannot reuse the scheme TER or NAV).
 - A number that appears only on a different scheme is rejected.
-- Words (“three years”) are not treated as numbers. The prompt tells the model to copy figures as digits. The ELSS fallback sentence uses the digit that the SEBI page contains.
+- Words (“three years”) are not treated as numbers. The prompt tells the model to copy figures as digits.
 
-A guard failure on a canonical attribute uses the template sentence for that attribute, built only from the fact row. A guard failure on a general document, or an empty sentence list, returns the `unsupported` refusal. The template path does not call the model again.
+These guards verify numbers, URL tokens, advice/compare phrases, and discrete risk labels. They do **not** guarantee full semantic faithfulness, completeness, or resistance to every prompt-injection wording. See [evals.md](./evals.md) §9.
+
+A guard failure on a canonical attribute uses the template sentence for that attribute, built only from the fact row (Path A is template-first and normally skips the model). A guard failure on Path B / Path C, or an empty sentence list, returns the `unsupported` refusal. The template path does not call the model again.
 
 Template for a present fact:
 
@@ -409,7 +418,7 @@ Example shape, with the value taken from the fact row at request time:
 HDFC Mid Cap Fund Direct Growth: the total expense ratio is 0.73%.
 ```
 
-The template is one sentence, so it passes the sentence guard. It cites the same AMC URL.
+The template is one sentence, so it passes the sentence guard. It cites the scheme’s Groww `source_url`.
 
 ## 7. Canonical fact row
 
@@ -420,7 +429,7 @@ One row per scheme. Values are extracted at ingest. This document does not freez
 | `scheme_id` | string | registry | One of the five ids. |
 | `display_name` | string | registry | Direct Growth name from the brief. |
 | `groww_url` | string | registry | Stored so the registry can be audited. Absent from API responses. |
-| `source_url` | string | AMC Direct page | The citation for scheme facts. |
+| `source_url` | string | Groww Direct Growth page | The citation for scheme facts (equals `groww_url`). |
 | `plan` | string | page | Must be `direct`. Ingest fails on a Regular page. |
 | `option` | string | page | `growth`. |
 | `category` | string | page | Example shape: open-ended equity scheme investing in mid-cap stocks. |
@@ -495,7 +504,9 @@ Drives the page copy so the disclaimer and the examples have one source.
   "welcome": "Ask a factual question about an HDFC mutual fund scheme. Answers stay within three sentences and include one official source.",
   "examples": [
     "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?",
-    "What is the exit load of HDFC Small Cap Fund Direct Growth?",
+    "What is the NAV of HDFC Small Cap Fund Direct Growth?",
+    "What are the top holdings of HDFC Large Cap Fund Direct Growth?",
+    "What is the exit load of HDFC Multi Cap Fund Direct Growth?",
     "What is the minimum SIP for HDFC Large Cap Fund Direct Growth?"
   ],
   "schemes": [
@@ -543,13 +554,14 @@ Response `200`:
 
 The numbers above illustrate the shape. The served numbers come from the fact row.
 
-A refusal uses the same fields with `type` set to `refusal` and `intent` set to the gate result. A performance reply uses `type` `answer` and `intent` `performance`, with the factsheet URL and no return figure.
+A refusal uses the same fields with `type` set to `refusal` and `intent` set to the gate result. A performance reply uses `type` `answer` and `intent` `performance`, with the named scheme’s Groww URL and no return figure.
 
 Errors:
 
 | Status | When |
 | --- | --- |
 | 422 | The question is missing, shorter than 3 characters, or longer than 500. |
+| 429 | The client exceeded the in-memory `POST /api/ask` rate limit (default 10 / 60s). |
 | 503 | The corpus failed to load, facts are missing, Chroma is empty/unreadable, or the embedding model id does not match the cache. |
 | 502 | The model failed twice and the request has no fact-row template to fall back to. |
 
@@ -574,8 +586,11 @@ sequenceDiagram
     alt PII, advice, comparison, out of scope, ambiguous, unsupported
         API-->>UI: 200 refusal, education link, footer
     else Performance
-        API-->>UI: 200 factsheet link, no figures
-    else Factual
+        API-->>UI: 200 Groww scheme link, no figures
+    else Factual Path A attribute
+        API->>Store: Fact row (exact attribute)
+        API-->>UI: 200 template sentence, citation, footer, disclaimer
+    else Factual Path B or C
         API->>Store: Fact row and/or Chroma chunks from one URL
         API->>LLM: Source payload, temperature 0
         LLM-->>API: JSON sentences
@@ -626,8 +641,10 @@ The page keeps the latest result in memory only. A new question replaces it. Not
 | `LLM_API_KEY` | yes, for factual answers | Sent as a bearer token. Never logged. |
 | `LLM_MODEL` | yes, for factual answers | Default model name `openai/gpt-oss-120b`. |
 | `LLM_TIMEOUT_SECONDS` | no | Default `20`. |
-| `LLM_MAX_TOKENS` | no | Default `300`. Answers are three short sentences. |
+| `LLM_MAX_TOKENS` | no | Default `512`. gpt-oss needs headroom for hidden reasoning before JSON (holdings-style answers). |
 | `QUESTION_MAX_CHARS` | no | Default `500`. |
+| `RATE_LIMIT_ASK_MAX_REQUESTS` | no | Default `10`. Max `POST /api/ask` calls per client per window. |
+| `RATE_LIMIT_ASK_WINDOW_SECONDS` | no | Default `60`. In-memory sliding window length. |
 
 `/api/meta`, `/health`, refusals, and performance replies work without LLM settings. A factual question returns 502 when those settings are missing and the request has no fact-row template. Canonical attributes still return the template when the key is missing, with `sentence_source` omitted from the public response. The log records `sentence_source=template`.
 
@@ -636,9 +653,11 @@ The page keeps the latest result in memory only. A new question replaces it. Not
 - The allowlist is the only fetch list and the only citation list.
 - Performance sections are removed before embedding, so a later prompt cannot quote a return that the page also displayed.
 - Personal-identifier questions are answered with a fixed refusal and are not embedded, sent to the model, or written to the log.
-- The access log stores the request id, intent, scheme id when one was resolved, citation host, latency, and whether the template was used. It does not store the question or the model completion.
+- The access log stores the request id, intent, scheme id when one was resolved, citation host, latency, whether the template was used, and Groq prompt/completion/total tokens when the provider returned `usage`. It does not store the question or the model completion.
 - `question` is capped at 500 characters.
-- One model call per factual request, plus one repair call when JSON parsing fails. The timeout bounds the wait.
+- Intent remains a **rule-based** ordered phrase gate (no LLM classifier). Regular plan / IDCW questions are `unsupported` (corpus is Direct Growth only). Related-articles chrome is `unsupported`. Foreign AMC names without `hdfc` do not bind mid/small/large/multi/silver aliases to HDFC schemes.
+- `POST /api/ask` uses a **process-local in-memory** rate limit (default 10 requests / 60 seconds per client id). The check runs before retrieval, embedding, or the model. Exceeded calls return **429** with `Retry-After`. `GET /health` and `GET /api/meta` are not limited. Client id is the rightmost `X-Forwarded-For` hop when present, otherwise the direct peer — enough for a single reverse proxy on a portfolio deploy, not a commercial anti-abuse stack. Counters reset on process restart and are not coordinated across multiple workers or instances.
+- Canonical attribute answers never call the model. Path B / Path C use one model call per request, plus one repair call when JSON parsing fails. The timeout bounds the wait.
 - Facts Parquet and the Chroma directory are treated as read-only after startup. A new ingest or scheduled refresh is picked up by restarting the process.
 - The Direct-plan URL is part of the scheme registry. Ingest checks the extracted plan label is Direct before it writes the row.
 - No LangChain (or equivalent) agent loop. Retrieval and generation stay explicit server code.
@@ -647,8 +666,8 @@ The page keeps the latest result in memory only. A new question replaces it. Not
 
 | Test | What it locks |
 | --- | --- |
-| Source allowlist | A Groww URL cannot be stored as `source_url`. An unknown host fails ingest. |
-| Extractor fixtures | Direct expense ratio, exit load, minimum SIP, riskometer, benchmark, and lock-in are read from saved HTML. A Regular-plan fixture fails. Return and NAV sections are absent from the chunks. |
+| Source allowlist | Scheme `source_url` must be the Groww Direct Growth URL. An unknown host fails ingest. |
+| Extractor fixtures | Direct expense ratio, exit load, minimum SIP, riskometer, benchmark, lock-in, NAV, AUM, managers, and inception are read from saved HTML. A Regular-plan fixture fails. Return charts/ranks stay denylisted. |
 | Scheme aliases | `mid cap` selects Mid Cap and does not select Multi Cap. Two scheme names return `ambiguous`. |
 | PII gate | PAN, Aadhaar, phone, email, and the word OTP return `pii` and do not call the embedder or the model. |
 | Intent order | “Should I invest in HDFC Mid Cap for the returns?” is `advisory`, not `performance` and not `factual`. |
@@ -658,9 +677,9 @@ The page keeps the latest result in memory only. A new question replaces it. Not
 | Number guard | A sentence that uses another scheme’s expense ratio is rejected. The template built from the fact row passes. |
 | Citation | The response URL equals the source URL, there is one URL, and the body contains no link of its own. |
 | Sentence cap | A four-sentence model payload is reduced to three, or replaced by the template when a sentence also fails the number guard. |
-| API | 422 on an empty question. 200 refusal for “Which fund is better?”. |
+| API | 422 on an empty question. 200 refusal for “Which fund is better?”. 429 when the ask rate limit is exceeded. |
 
-Fixtures are saved HTML files in `tests/fixtures/`. Tests do not call HDFC, AMFI, SEBI, or the model provider. Chroma tests use a temporary persistence directory. Embedding tests may use a fake embedder or precomputed vectors so CI does not require a model download unless explicitly opted in.
+Fixtures are saved HTML files in `tests/fixtures/`. Tests do not call Groww, AMFI, SEBI, or the model provider. Chroma tests use a temporary persistence directory. Embedding tests may use a fake embedder or precomputed vectors so CI does not require a model download unless explicitly opted in. Full retrieval benchmarks with real BGE are documented in [evals.md](./evals.md).
 
 ## 15. Build order
 

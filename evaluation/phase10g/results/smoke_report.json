@@ -1,0 +1,35 @@
+{
+  "smoke_ok": true,
+  "chunk_count": 88,
+  "checks": [
+    {
+      "name": "health",
+      "ok": true
+    },
+    {
+      "name": "meta",
+      "ok": true,
+      "examples": 5,
+      "corpus_as_of": "2026-12-15"
+    },
+    {
+      "name": "ask_expense_template",
+      "ok": true,
+      "text": "HDFC Mid Cap Fund Direct Growth: the total expense ratio is 0.73%."
+    },
+    {
+      "name": "ask_advisory",
+      "ok": true
+    },
+    {
+      "name": "ask_elss_meaning",
+      "ok": true,
+      "citation": "https://investor.sebi.gov.in/elss.html"
+    },
+    {
+      "name": "ask_cas_download",
+      "ok": true,
+      "citation": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds"
+    }
+  ]
+}

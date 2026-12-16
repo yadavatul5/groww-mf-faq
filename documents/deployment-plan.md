@@ -12,11 +12,11 @@ Related docs: [README.md](../README.md), [architecture.md](./architecture.md), [
 | --- | --- |
 | `uvicorn app.main:app` | HTTP API + server-rendered UI (`/`, `/api/ask`, `/api/meta`, `/health`) |
 | `data/facts.parquet` | Five Direct-plan fact rows (NAV, AUM, expense ratio, …) |
-| `data/chroma_db/` | Chroma `PersistentClient` collection `mf_faq_chunks` (~77 chunks) |
+| `data/chroma_db/` | Chroma `PersistentClient` collection `mf_faq_chunks` (**88** chunks after Phase 10G) |
 | `data/corpus.meta.json` | Embedding model id, counts, refresh audit stamps |
 | `data/sources.yaml` | Committed allowlist (always in the image / checkout) |
 | FastEmbed `BAAI/bge-small-en-v1.5` | Local query embeddings on Path C (ELSS / statements) |
-| Groq (`LLM_*`) | Optional at boot; required for objective / holdings / long-doc phrasing when no fact-row template applies |
+| Groq (`LLM_*`) | Optional at boot; required for objective / holdings / long-doc phrasing. Canonical attributes never call Groq (template-first). |
 
 **Not deployed as services:** separate database, Redis, Celery, LangChain, Playwright (Playwright is for offline fetch/refresh only).
 
@@ -69,11 +69,13 @@ uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1
 
 | Artifact | Purpose |
 | --- | --- |
-| `Dockerfile` | Production image (corpus + warmed FastEmbed cache) |
+| `Dockerfile` | Production image (corpus + warmed FastEmbed cache) — already at repo root |
 | `render.yaml` | Blueprint: free plan, `/health`, Groq env placeholders |
-| `runtime.txt` | Python 3.12 pin if using native runtime instead of Docker |
+| Service URL | `https://groww-mf-faq.onrender.com` |
 
 Free-tier notes: spins down after ~15 minutes idle; ~512 MB RAM (watch for OOM on cold start); corpus must be in the git tree (force-add `data/facts.parquet`, `data/chroma_db/`, `data/corpus.meta.json`).
+
+**Deploy freshness:** Render auto-deploys from the git branch. Local Phase 10 code (intent Regular/IDCW refusals, grounding, rate limit) and the **88**-chunk corpus must be **committed and pushed** before the public URL matches the local tree. Until then, `/health` may be healthy on an older snapshot (`chunk_count` 77 on `origin/main` as of the final verification).
 
 Other platforms (Fly, Cloud Run, VPS) remain viable; this repo is wired for Render first.
 
@@ -116,6 +118,8 @@ Copy from [`.env.example`](../.env.example). Production minimum:
 | `EMBEDDING_MODEL` | Optional | Keep `BAAI/bge-small-en-v1.5` (must match indexed corpus) |
 | `RETRIEVAL_MIN_SCORE` / `RETRIEVAL_TOP_K` | Optional | Defaults `0.45` / `4` |
 | `QUESTION_MAX_CHARS` | Optional | Default `500` |
+| `RATE_LIMIT_ASK_MAX_REQUESTS` | Optional | Default `10` (in-memory; per process) |
+| `RATE_LIMIT_ASK_WINDOW_SECONDS` | Optional | Default `60` |
 
 Paths must resolve relative to the **process working directory** (project root), or set absolute paths.
 
@@ -168,41 +172,21 @@ For this educational demo, **Strategy A** is enough.
 
 ---
 
-## 6. Suggested Dockerfile (to add when you containerize)
+## 6. Dockerfile (repo root)
 
-Illustrative; create these files when you take the first production cut.
+The production image is the root [`Dockerfile`](../Dockerfile) (corpus + warmed FastEmbed cache). Keep `.dockerignore` aligned so secrets and local venvs are not copied.
+
+Illustrative shape (see the file for the source of truth):
 
 ```dockerfile
-# syntax=docker/dockerfile:1
 FROM python:3.12-slim
-
 WORKDIR /app
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PORT=8000
-
-# System deps sometimes needed by chromadb / onnxruntime wheels
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    && rm -rf /var/lib/apt/lists/*
-
-COPY pyproject.toml README.md ./
-COPY app ./app
-COPY data/sources.yaml ./data/sources.yaml
-# Corpus snapshot (must exist in build context — from Actions commit or release artifact)
-COPY data/facts.parquet data/chunks.parquet data/corpus.meta.json ./data/
-COPY data/chroma_db ./data/chroma_db
-
-RUN pip install --no-cache-dir .
-
-# Optional warm: import embedder once so the model lands in the image layer
-RUN python -c "from app.corpus.embed import FastEmbedEmbedder; FastEmbedEmbedder('BAAI/bge-small-en-v1.5')"
-
-EXPOSE 8000
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT} --workers 1"]
+# … install deps, COPY app + sources.yaml + facts/chunks/meta + chroma_db …
+# warm: FastEmbedEmbedder('BAAI/bge-small-en-v1.5')
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
 ```
 
-Optional `.dockerignore`:
+Optional `.dockerignore` patterns already used in-repo:
 
 ```text
 .venv
@@ -325,7 +309,7 @@ Redeploy the previous image/commit (previous corpus snapshot included). No DB mi
 ## 12. Smoke test script (post-deploy)
 
 ```bash
-BASE=https://your-host.example
+BASE=https://groww-mf-faq.onrender.com
 
 curl -sf "$BASE/health" | grep -q '"corpus_loaded":true'
 curl -sf "$BASE/api/meta" | grep -q 'hdfc-mid-cap'
@@ -335,7 +319,18 @@ curl -sf -X POST "$BASE/api/ask" \
   -d '{"question":"What is the expense ratio of HDFC Mid Cap Fund Direct Growth?"}'
 ```
 
-Expect a short factual answer, one allowlisted Groww citation, footer, and disclaimer.
+Expect a short factual answer, one allowlisted Groww citation, footer, and disclaimer. Also spot-check Regular/IDCW → `unsupported` and (with Groq configured) a holdings or ELSS question.
+
+### Local run
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+cp .env.example .env   # set LLM_API_KEY for Path B/C
+uvicorn app.main:app --reload
+```
+
+See [README.md](../README.md) for corpus rebuild / refresh commands.
 
 ---
 
@@ -343,7 +338,8 @@ Expect a short factual answer, one allowlisted Groww citation, footer, and discl
 
 - Multi-region active-active with shared Chroma
 - Online re-ingest on a schedule inside the API process
-- Auth / rate limiting (add at the reverse proxy if the URL is public and abused)
+- Auth / API keys (this is a personal portfolio demo, not a multi-tenant product)
+- Distributed rate limiting (Redis, edge WAF). The app already has a simple in-memory limit on `POST /api/ask` (10/min per client by default); it resets on restart and does not sync across replicas
 - CDN for `/static` (nice-to-have only)
 - Playwright in the API image
 
@@ -355,9 +351,9 @@ Expect a short factual answer, one allowlisted Groww citation, footer, and discl
 | --- | --- |
 | Runtime | One FastAPI/Uvicorn process, 1 worker |
 | Corpus | Snapshot baked into image or deploy checkout; refresh via Actions + redeploy |
-| LLM | Groq via env; optional for attribute templates, required for richer phrasing |
+| LLM | Groq via env; Path A attributes are template-only; required for Path B/C phrasing |
 | Embeddings | Local FastEmbed; warm at build time |
 | Health | `GET /health` with `corpus_loaded` |
-| First platform | Any single-container PaaS or VPS; avoid pure serverless |
+| First platform | Render free web service (`groww-mf-faq.onrender.com`) |
 
-When this plan is executed, the minimum code/docs follow-ups are: add `Dockerfile` + `.dockerignore`, ensure the deploy branch retains Action-committed corpus files, and optionally add a post-refresh deploy hook.
+**Done for this portfolio deploy:** root `Dockerfile` + `.dockerignore` + `render.yaml`. Keep Action-committed corpus files on the deploy branch; optionally add a post-refresh deploy hook later. Do not add Redis, extra workers, or new PaaS services for v1.

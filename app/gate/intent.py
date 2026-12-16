@@ -14,12 +14,16 @@ from app.gate.schemes import normalize
 _ADVISORY_PHRASES: tuple[str, ...] = (
     "should i",
     "shall i",
+    "should we",
     "recommend",
     "suggest",
+    "advice",
     "worth buying",
     "good time",
     "where should i put",
     "can i invest",
+    "is it good",
+    "best fund for",
 )
 
 _COMPARATIVE_PHRASES: tuple[str, ...] = (
@@ -30,11 +34,14 @@ _COMPARATIVE_PHRASES: tuple[str, ...] = (
     "versus",
     "compare",
     "better than",
+    "difference between",
+    "prefer over",
 )
 
 # NAV is a cached fact — do not put bare "nav" here.
 _PERFORMANCE_PHRASES: tuple[str, ...] = (
     "return",
+    "returns",
     "cagr",
     "xirr",
     "rank",
@@ -42,7 +49,12 @@ _PERFORMANCE_PHRASES: tuple[str, ...] = (
     "calculator",
     "how much will",
     "would have become",
+    "have become",
+    "performed",
     "performance",
+    "past returns",
+    "historical returns",
+    "how much money",
 )
 
 _OUT_OF_SCOPE_PHRASES: tuple[str, ...] = (
@@ -64,16 +76,47 @@ _OUT_OF_SCOPE_PHRASES: tuple[str, ...] = (
     "insurance",
 )
 
+# Corpus is Direct Growth only — do not answer Regular / IDCW with Direct facts.
+_UNSUPPORTED_PLAN_PHRASES: tuple[str, ...] = (
+    "regular plan",
+    "regular option",
+    "idcw",
+    "dividend option",
+    "payout option",
+)
+
+# Navigation / chrome queries that should not trigger Path C retrieval.
+_UNSUPPORTED_CHROME_PHRASES: tuple[str, ...] = (
+    "related articles",
+    "related article",
+)
+
 # Scheme-bound attributes (need exactly one scheme for factual).
 # Longer phrases first within each target.
 _SCHEME_ATTRIBUTE_PHRASES: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "expense_ratio",
-        ("total expense ratio", "expense ratio", "ter"),
+        (
+            "total expense ratio",
+            "expense ratio",
+            "how expensive",
+            "how costly",
+            "expensive",
+            "costly",
+            "ter",
+        ),
     ),
     (
         "exit_load",
-        ("exit load",),
+        (
+            "exit load",
+            "exit penalty",
+            "redemption fee",
+            "redemption charge",
+            "charge applies if i redeem",
+            "charge if i redeem",
+            "if i redeem",
+        ),
     ),
     (
         "min_lumpsum",
@@ -90,6 +133,9 @@ _SCHEME_ATTRIBUTE_PHRASES: tuple[tuple[str, tuple[str, ...]], ...] = (
         (
             "minimum amount to invest",
             "min amount to invest",
+            "smallest monthly investment",
+            "smallest monthly",
+            "lowest monthly",
             "minimum investment",
             "minimum lumpsum",
             "minimum amount",
@@ -104,42 +150,89 @@ _SCHEME_ATTRIBUTE_PHRASES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     (
         "benchmark",
-        ("benchmark index", "benchmark"),
+        (
+            "benchmark index",
+            "which index",
+            "index does",
+            "does it track",
+            "benchmark",
+        ),
     ),
     (
         "lock_in",
-        ("lock in", "lockin"),
+        ("lock in", "lockin", "lockup"),
     ),
     (
         "nav",
-        ("net asset value", "nav"),
+        ("net asset value", "price per unit", "unit price", "nav"),
     ),
     (
         "aum",
-        ("assets under management", "fund size", "aum"),
+        ("assets under management", "fund size", "how big", "how large", "aum"),
     ),
     (
         "fund_managers",
-        ("fund managers", "fund manager", "who manages"),
+        (
+            "fund managers",
+            "fund manager",
+            "who manages",
+            "who is running",
+            "who runs",
+        ),
     ),
     (
         "inception_date",
-        ("inception date", "launch date", "started on", "inception"),
+        (
+            "inception date",
+            "launch date",
+            "started on",
+            "when was",
+            "when did",
+            "launched",
+            "inception",
+        ),
+    ),
+    (
+        "category",
+        (
+            "scheme category",
+            "fund category",
+            "what category",
+            "category is",
+            "category of",
+        ),
     ),
     (
         "holdings",
-        ("top holdings", "portfolio holdings", "holdings"),
+        (
+            "top holdings",
+            "portfolio holdings",
+            "stocks held inside",
+            "stocks inside",
+            "stocks held",
+            "stock holdings",
+            "holdings",
+        ),
     ),
     (
         "sector_allocation",
-        ("sector allocation", "sector wise", "sector breakdown", "sectors"),
+        (
+            "sector allocation",
+            "sector wise",
+            "sector breakdown",
+            "across industries",
+            "split across",
+            "industry allocation",
+            "industries",
+            "sectors",
+        ),
     ),
     (
         "objective",
         (
             "investment objective",
             "what the scheme invests in",
-            "scheme category",
+            "trying to achieve",
             "invests in",
         ),
     ),
@@ -154,6 +247,10 @@ _ELSS_PHRASES: tuple[str, ...] = (
 _STATEMENT_PHRASES: tuple[str, ...] = (
     "capital gains statement",
     "capital gain statement",
+    "capital gains calculator",
+    "capital gain calculator",
+    "capital gains calculators",
+    "capital gain calculators",
     "account statement",
     "cas download",
     "download a capital",
@@ -226,6 +323,10 @@ def classify(question: str, scheme_ids: list[str]) -> Intent:
     if _any_phrase(normalized, _ADVISORY_PHRASES):
         return Intent(name="advisory")
 
+    # Direct Growth corpus only — refuse Regular / IDCW before compare / attributes.
+    if _any_phrase(normalized, _UNSUPPORTED_PLAN_PHRASES):
+        return Intent(name="unsupported")
+
     if _any_phrase(normalized, _COMPARATIVE_PHRASES):
         return Intent(name="comparative")
 
@@ -234,6 +335,10 @@ def classify(question: str, scheme_ids: list[str]) -> Intent:
 
     if _any_phrase(normalized, _OUT_OF_SCOPE_PHRASES):
         return Intent(name="out_of_scope")
+
+    # Sidebar / related-article chrome — do not retrieve general-doc chunks.
+    if _any_phrase(normalized, _UNSUPPORTED_CHROME_PHRASES):
+        return Intent(name="unsupported")
 
     attribute = detect_scheme_attribute(normalized)
     is_elss = detect_elss(normalized)

@@ -1,0 +1,25 @@
+{
+  "phase": "10A",
+  "built_from": {
+    "facts_path": "data/facts.parquet",
+    "chunks_path": "data/chunks.parquet"
+  },
+  "case_count": 122,
+  "fact_count": 5,
+  "chunk_count": 77,
+  "fact_as_of_values": [
+    "2026-12-15"
+  ],
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "retrieval_top_k": 4,
+  "retrieval_min_score": 0.45,
+  "k_by_path": {
+    "A": 1,
+    "B": 1,
+    "C": 4,
+    "none": 1
+  },
+  "label_source": "facts.parquet and chunks.parquet only; retrieval engine not used",
+  "dataset_sha256": "fafce97f39c76a52137b63b760ce2e906d2f8a6a3b8628c9ef50730198b55ad5",
+  "dataset_path": "evaluation/baseline/dataset.jsonl"
+}

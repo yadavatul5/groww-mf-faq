@@ -35,17 +35,17 @@ question
   → Path A: fact row (canonical attributes including NAV / AUM / managers)
   → Path B: exact Chroma chunk (objective / holdings / sector allocation)
   → Path C: FastEmbed query + Chroma cosine search (ELSS / statements only)
-  → optional Groq phrasing
-  → sentence / number / URL guards
+  → optional Groq phrasing (Path B/C; SOURCE + question treated as untrusted)
+  → sentence / number / URL / policy / label guards
   → server-owned citation, footer, disclaimer
 ```
 
 - **Facts:** `data/facts.parquet` — five Direct-plan rows from Groww `__NEXT_DATA__` / page text at ingest.
-- **Vectors:** local FastEmbed `BAAI/bge-small-en-v1.5` (384-d) in ChromaDB (`data/chroma_db`, collection `mf_faq_chunks`).
+- **Vectors:** local FastEmbed `BAAI/bge-small-en-v1.5` (384-d) in ChromaDB (`data/chroma_db`, collection `mf_faq_chunks`, **88** chunks after general-document body restoration).
 - **Chunks mirror:** `data/chunks.parquet` is an optional audit copy; request-path retrieval does **not** scan Parquet with NumPy.
 - No LangChain / LlamaIndex. The request path does not fetch the web.
 
-See [architecture.md](./documents/architecture.md) and [implementation-plan.md](./documents/implementation-plan.md).
+See [architecture.md](./documents/architecture.md), [implementation-plan.md](./documents/implementation-plan.md), and [evals.md](./documents/evals.md).
 
 ## Setup
 
@@ -106,7 +106,7 @@ uvicorn app.main:app --reload
 - Meta: `GET /api/meta`
 - Ask: `POST /api/ask` with `{"question":"..."}`
 
-### Tests
+### Tests and evaluations
 
 Offline only (fixtures; no live Groww / SEBI / AMFI / Groq):
 
@@ -115,13 +115,37 @@ pytest
 ruff check app tests
 ```
 
+Frozen retrieval benchmarks (real BGE + local Chroma copy) and reproduction commands: [documents/evals.md](./documents/evals.md).
+
+## Deployed demo
+
+- **URL:** [https://groww-mf-faq.onrender.com](https://groww-mf-faq.onrender.com)
+- Health: `GET /health` · Meta: `GET /api/meta` · Ask: `POST /api/ask`
+- Platform notes and env (no secrets): [documents/deployment-plan.md](./documents/deployment-plan.md)
+
+The public service tracks the git branch Render deploys. After local corpus or Phase 10 code changes, **commit, push, and wait for redeploy** so production matches this tree (88 Chroma chunks, Regular/IDCW refusals, grounding guards).
+
+## Docs
+
+| Doc | Role |
+| --- | --- |
+| [documents/problemStatement.md](./documents/problemStatement.md) | Product problem and scope |
+| [documents/architecture.md](./documents/architecture.md) | Technical design |
+| [documents/implementation-plan.md](./documents/implementation-plan.md) | Phase status |
+| [documents/evals.md](./documents/evals.md) | All evaluations and benchmarks |
+| [documents/edge-cases.md](./documents/edge-cases.md) | Supported / unsupported scenarios |
+| [documents/deployment-plan.md](./documents/deployment-plan.md) | Render + corpus refresh |
+| [documents/project-walkthrough.md](./documents/project-walkthrough.md) | Learning / interview walkthrough |
+
 ## Limitations
 
-- Only the five Direct Growth schemes above; Regular plans and other AMCs are out of scope.
+- Only the five Direct Growth schemes above; Regular / IDCW options and other AMCs are refused (unsupported), not answered with Direct facts.
 - No investment advice or comparisons. Returns / CAGR / ranks are not quoted — the reply points at the Groww scheme page.
 - NAV, AUM, holdings, and similar figures are **ingest snapshots**, not live market data. The request path never fetches Groww. Use `python -m app.corpus.refresh` or the GitHub Action above to refresh on the daily/weekly cadence.
-- Live phrasing for long sections / general documents needs a configured Groq key; attribute answers fall back to fact-row templates.
+- Live phrasing for long sections / general documents needs a configured Groq key. Canonical attribute answers (expense ratio, NAV, category, etc.) use fact-row templates and never call Groq.
 - The browser keeps a **session thread** in memory only (no `localStorage` / `sessionStorage`). Clear conversation resets the thread; each ask is still a stateless `/api/ask` call.
+- `POST /api/ask` is rate-limited in process memory (default **10 requests / 60 seconds** per client). Limits reset when the process restarts and are not shared across multiple workers or instances — enough for a personal portfolio demo, not a commercial abuse-prevention system.
+- Production hardening (multi-instance rate limits, Path C threshold retunes, container resource SLOs) is **deferred** — see [evals.md](./documents/evals.md) §13.
 
 ## License / compliance note
 

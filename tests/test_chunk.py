@@ -98,3 +98,12 @@ def test_document_fixture_chunks_stay_within_band_when_content_allows():
         assert len(chunk.text) <= CHUNK_MAX_CHARS
         # Short fixture sections may be under 400; none should exceed the max.
         assert chunk.text.strip()
+
+
+def test_simplified_fixtures_still_chunk_cleanly():
+    """Flat h2+p fixtures remain valid after the nested-HTML fix."""
+    elss = DOCS_BY_ID["elss-lock-in"]
+    html = (FIXTURES / "documents" / "elss-lock-in.html").read_text(encoding="utf-8")
+    chunks = chunk_article_html(html, elss, as_of=AS_OF)
+    assert any("three years" in chunk.text.lower() for chunk in chunks)
+    assert all(chunk.source_url == elss.url for chunk in chunks)

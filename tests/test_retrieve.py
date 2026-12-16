@@ -135,7 +135,11 @@ def _corpus_chunks(embedder: FakeEmbedder) -> list[ChunkRecord]:
         ),
         _chunk(
             "capital-gains-statement:how-to-download-it",
-            "Download the capital gains statement from the registrar or AMC website.",
+            (
+                "Download the capital gains statement from the AMC portal "
+                "or through the CAMS and KFintech registrar portals using "
+                "the steps published on this page."
+            ),
             source_url=STATEMENT_URL,
             title="AMFI statements",
             embedder=embedder,
@@ -205,6 +209,9 @@ def test_retrieve_objective_exact_chunk(store: SimpleRetrievalStore):
     result = retrieve_objective(store, "hdfc-mid-cap")
     assert result.target == "objective"
     assert result.category is not None
+    assert result.value == result.passages[0].text
+    assert result.value != result.category
+    assert "mid-cap stocks" in (result.value or "").lower()
     assert result.passages[0].chunk_id == "hdfc-mid-cap:objective"
     assert result.passages[0].scheme_id == "hdfc-mid-cap"
     assert result.source_url == MID_URL

@@ -1,0 +1,634 @@
+{
+  "phase": "10G",
+  "staging_collection": "mf_faq_chunks_staging_10g",
+  "production_collection": "mf_faq_chunks",
+  "production_chunk_count": 77,
+  "staging_chunk_count": 88,
+  "scheme_chunks_preserved": 70,
+  "general_doc_chunks_before": 7,
+  "general_doc_chunks_after": 18,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dim": 384,
+  "staging_chunks_path": "/Users/atul/Groww Project/evaluation/phase10g/results/staging_chunks.parquet",
+  "chroma_path": "data/chroma_db",
+  "published_collection": "mf_faq_chunks_staging_10g",
+  "chunk_id_mapping": {
+    "before_count": 7,
+    "after_count": 18,
+    "removed_chunk_ids": [
+      "capital-gains-statement:related-articles",
+      "capital-gains-statement:calculators"
+    ],
+    "added_chunk_ids": [
+      "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0",
+      "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+      "capital-gains-statement:mutual-fund-houses",
+      "capital-gains-statement:cams-portal:0",
+      "capital-gains-statement:cams-portal:1",
+      "capital-gains-statement:kfintech-portal:0",
+      "capital-gains-statement:kfintech-portal:1",
+      "capital-gains-statement:online-platforms:0",
+      "capital-gains-statement:online-platforms:1",
+      "capital-gains-statement:disclaimer"
+    ],
+    "section_mapping": [
+      {
+        "old_chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "old_chars": 46,
+        "old_heading_only": true,
+        "old_text": "A Guide to ELSS (Equity-Linked Savings Scheme)",
+        "new_chunk_ids": [
+          "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme"
+        ],
+        "section": "a-guide-to-elss-equity-linked-savings-scheme",
+        "doc_id": "elss-lock-in"
+      },
+      {
+        "old_chunk_id": "elss-lock-in:meaning-of-elss",
+        "old_chars": 15,
+        "old_heading_only": true,
+        "old_text": "Meaning of ELSS",
+        "new_chunk_ids": [
+          "elss-lock-in:meaning-of-elss"
+        ],
+        "section": "meaning-of-elss",
+        "doc_id": "elss-lock-in"
+      },
+      {
+        "old_chunk_id": "elss-lock-in:how-elss-works",
+        "old_chars": 14,
+        "old_heading_only": true,
+        "old_text": "How ELSS Works",
+        "new_chunk_ids": [
+          "elss-lock-in:how-elss-works:0",
+          "elss-lock-in:how-elss-works:1"
+        ],
+        "section": "how-elss-works",
+        "doc_id": "elss-lock-in"
+      },
+      {
+        "old_chunk_id": "elss-lock-in:benefits-of-elss",
+        "old_chars": 16,
+        "old_heading_only": true,
+        "old_text": "Benefits of ELSS",
+        "new_chunk_ids": [
+          "elss-lock-in:benefits-of-elss:0",
+          "elss-lock-in:benefits-of-elss:1"
+        ],
+        "section": "benefits-of-elss",
+        "doc_id": "elss-lock-in"
+      },
+      {
+        "old_chunk_id": "elss-lock-in:key-features-of-elss",
+        "old_chars": 20,
+        "old_heading_only": true,
+        "old_text": "Key Features of ELSS",
+        "new_chunk_ids": [
+          "elss-lock-in:key-features-of-elss:0",
+          "elss-lock-in:key-features-of-elss:1"
+        ],
+        "section": "key-features-of-elss",
+        "doc_id": "elss-lock-in"
+      },
+      {
+        "old_chunk_id": "capital-gains-statement:related-articles",
+        "old_chars": 16,
+        "old_heading_only": true,
+        "old_text": "Related Articles",
+        "new_chunk_ids": [],
+        "section": "related-articles",
+        "doc_id": "capital-gains-statement"
+      },
+      {
+        "old_chunk_id": "capital-gains-statement:calculators",
+        "old_chars": 11,
+        "old_heading_only": true,
+        "old_text": "Calculators",
+        "new_chunk_ids": [],
+        "section": "calculators",
+        "doc_id": "capital-gains-statement"
+      }
+    ],
+    "before": [
+      {
+        "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "doc_id": "elss-lock-in",
+        "section": "a-guide-to-elss-equity-linked-savings-scheme",
+        "chars": 46,
+        "text": "A Guide to ELSS (Equity-Linked Savings Scheme)",
+        "heading_only": true
+      },
+      {
+        "chunk_id": "elss-lock-in:meaning-of-elss",
+        "doc_id": "elss-lock-in",
+        "section": "meaning-of-elss",
+        "chars": 15,
+        "text": "Meaning of ELSS",
+        "heading_only": true
+      },
+      {
+        "chunk_id": "elss-lock-in:how-elss-works",
+        "doc_id": "elss-lock-in",
+        "section": "how-elss-works",
+        "chars": 14,
+        "text": "How ELSS Works",
+        "heading_only": true
+      },
+      {
+        "chunk_id": "elss-lock-in:benefits-of-elss",
+        "doc_id": "elss-lock-in",
+        "section": "benefits-of-elss",
+        "chars": 16,
+        "text": "Benefits of ELSS",
+        "heading_only": true
+      },
+      {
+        "chunk_id": "elss-lock-in:key-features-of-elss",
+        "doc_id": "elss-lock-in",
+        "section": "key-features-of-elss",
+        "chars": 20,
+        "text": "Key Features of ELSS",
+        "heading_only": true
+      },
+      {
+        "chunk_id": "capital-gains-statement:related-articles",
+        "doc_id": "capital-gains-statement",
+        "section": "related-articles",
+        "chars": 16,
+        "text": "Related Articles",
+        "heading_only": true
+      },
+      {
+        "chunk_id": "capital-gains-statement:calculators",
+        "doc_id": "capital-gains-statement",
+        "section": "calculators",
+        "chars": 11,
+        "text": "Calculators",
+        "heading_only": true
+      }
+    ],
+    "after": [
+      {
+        "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "doc_id": "elss-lock-in",
+        "section": "a-guide-to-elss-equity-linked-savings-scheme",
+        "chars": 616,
+        "text": "A Guide to ELSS (Equity-Linked Savings Scheme)\n\nEquity-Linked Savings Scheme (ELSS) is a type of mutual fund designed specifically for individuals seeking tax savings under Section 80C of the Income Tax Act, 1961. These funds primarily invest in equity and equity-related instruments, offering the potential for high returns along with the added advantage of tax deductions.\n\nELSS has gained popularity due to its dual advantage of tax efficiency and wealth creation over the long term. It is an ideal choice for those who are comfortable with market-linked investments and aim to build wealth while saving on taxes.",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "elss-lock-in:meaning-of-elss",
+        "doc_id": "elss-lock-in",
+        "section": "meaning-of-elss",
+        "chars": 408,
+        "text": "Meaning of ELSS\n\nAn ELSS is a diversified equity mutual fund where at least 80% of the corpus is invested in equity and equity-related instruments. It has a lock-in period of three years, which is the shortest among all tax-saving investment options under Section 80C. The returns, though not guaranteed, are market-linked and have the potential to outperform traditional savings instruments in the long run.",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "elss-lock-in:how-elss-works:0",
+        "doc_id": "elss-lock-in",
+        "section": "how-elss-works",
+        "chars": 426,
+        "text": "How ELSS Works\n\nInvestment: Investors can invest a lump sum or opt for a Systematic Investment Plan (SIP) to contribute small amounts regularly.\n\nLock-in Period: Once invested, the amount is locked in for three years. During this period, you cannot withdraw the funds.\n\nMarket Linkage: The returns depend on the performance of the equity markets as the fund manager invests in a mix of stocks across various sectors of market.",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "elss-lock-in:how-elss-works:1",
+        "doc_id": "elss-lock-in",
+        "section": "how-elss-works",
+        "chars": 243,
+        "text": "Tax Deduction: Under Section 80C, an investment of up to \u20b91.5 lakh in ELSS qualifies for a tax deduction in a financial year.\n\nRedemption: After the lock-in period, the investor can redeem the units or continue holding them for further growth.",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "elss-lock-in:benefits-of-elss:0",
+        "doc_id": "elss-lock-in",
+        "section": "benefits-of-elss",
+        "chars": 430,
+        "text": "Benefits of ELSS\n\nTax Savings : ELSS is a preferred option for those looking to reduce their taxable income.\n\nWealth Creation : By investing in equities, ELSS has the potential to generate inflation-beating returns.\n\nDiscipline : The lock-in period ensures disciplined investing and prevents impulsive withdrawals.\n\nFlexibility : Investors can opt for SIP or lump sum investments, depending on their financial goals and cash flow.",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "elss-lock-in:benefits-of-elss:1",
+        "doc_id": "elss-lock-in",
+        "section": "benefits-of-elss",
+        "chars": 114,
+        "text": "Professional Management : The fund is managed by experienced professionals, ensuring informed investment decisions",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "elss-lock-in:key-features-of-elss:0",
+        "doc_id": "elss-lock-in",
+        "section": "key-features-of-elss",
+        "chars": 413,
+        "text": "Key Features of ELSS\n\nEquity Exposure: Invests predominantly in equity and equity-related instruments.\n\nMinimum Investment: Investors can start with as low as Rs. 500.\n\nRisk Factor: Being equity-based, it comes with market risks, which can be mitigated through long-term investment.\n\nGrowth and Dividend Options: Investors can choose between growth (capital appreciation) and dividend (periodic pay-outs) options.",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "elss-lock-in:key-features-of-elss:1",
+        "doc_id": "elss-lock-in",
+        "section": "key-features-of-elss",
+        "chars": 93,
+        "text": "Tax Efficiency: Provides dual tax benefits under Section 80C and through LTCG tax exemptions.",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0",
+        "doc_id": "capital-gains-statement",
+        "section": "how-to-get-capital-gain-statement-for-mutual-funds",
+        "chars": 422,
+        "text": "How to Get Capital Gain Statement for Mutual Funds?\n\n1min 45 seconds read\n\nA mutual fund Capital Gain/Loss Statement is an important document that summarises the profits or losses you've made within a specific period. It provides details on gains or losses, which are crucial for both tax filing and evaluating your investments. Typically, it includes information such as:\n\nAsset Class (Equity, Debt or any other category)",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+        "doc_id": "capital-gains-statement",
+        "section": "how-to-get-capital-gain-statement-for-mutual-funds",
+        "chars": 177,
+        "text": "Type of Gain (long-term or short-term)\n\nTransaction Details\n\nNet Gain or Loss\n\nHere's how you can obtain your Capital Gain Statement using different methods:\n\nMutual Fund Houses",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:mutual-fund-houses",
+        "doc_id": "capital-gains-statement",
+        "section": "mutual-fund-houses",
+        "chars": 251,
+        "text": "Mutual Fund Houses\n\nTo check your capital gains statements for a mutual fund company\u2019s portal:\n\n> Go to the official website of your mutual fund company.\n\n> Log in using your user ID or folio number.\n\n> Download your capital gains report.\n\nCAMS Portal",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:cams-portal:0",
+        "doc_id": "capital-gains-statement",
+        "section": "cams-portal",
+        "chars": 474,
+        "text": "CAMS Portal\n\nTo access your Capital Gain Statement through CAMS:\n\n> Visit www.camsonline.com and accept the terms and conditions.\n\n> Navigate to 'Services for INVESTORS' and click on 'View More' under Statements.\n\n> Select 'Capital Gain/Loss Statement.'\n\n> Fill out the form with your PAN and registered email ID.\n\n> Choose the financial years you need (up to three consecutive years).\n\n> Select your mutual fund holdings from the dropdown list or choose 'All Mutual Funds.'",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:cams-portal:1",
+        "doc_id": "capital-gains-statement",
+        "section": "cams-portal",
+        "chars": 233,
+        "text": "> Opt for delivery via \"Email an encrypted attachment.\"\n\n> Set a password for the attachment and submit the form.\n\n> Receive the encrypted PDF statement in your email, which you can access using the password you set.\n\nKFintech Portal",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:kfintech-portal:0",
+        "doc_id": "capital-gains-statement",
+        "section": "kfintech-portal",
+        "chars": 488,
+        "text": "KFintech Portal\n\nTo access your Capital Gain Statement via Karvy:\n\n> Visit https://mfs.kfintech.com/mfs/\n\n> Choose 'Retail Investor' from the Login dropdown menu.\n\n> Navigate to 'Investor Statement and Report' and select 'Capital Gains Statement.'\n\n> Choose 'Consolidated Capital Gains Statement.'\n\n> Fill out the form with your details, select the desired financial years, choose your mutual fund holdings, opt for email delivery with an encrypted attachment, set a password, and submit.",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:kfintech-portal:1",
+        "doc_id": "capital-gains-statement",
+        "section": "kfintech-portal",
+        "chars": 78,
+        "text": "> You'll receive the statement in your email once processed.\n\nOnline Platforms",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:online-platforms:0",
+        "doc_id": "capital-gains-statement",
+        "section": "online-platforms",
+        "chars": 442,
+        "text": "Online Platforms\n\nMany investors use various online platforms to manage their mutual fund investments, which often provide easy access to Capital Gain Statements.\n\nHere\u2019s how you can get yours:\n\n> Visit the website or app of your chosen online platform and log in.\n\n> Navigate to the \"Portfolio\" or \"Reports\" section. Look for the option labelled \"Capital Gain Statement.\"\n\n> Choose the specific financial year or period you're interested in.",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:online-platforms:1",
+        "doc_id": "capital-gains-statement",
+        "section": "online-platforms",
+        "chars": 96,
+        "text": "> Once selected, you can typically generate or download the statement in PDF format.\n\nDisclaimer",
+        "heading_only": false
+      },
+      {
+        "chunk_id": "capital-gains-statement:disclaimer",
+        "doc_id": "capital-gains-statement",
+        "section": "disclaimer",
+        "chars": 109,
+        "text": "Disclaimer\n\nMutual Fund investments are subject to market risks, read all scheme related documents carefully.",
+        "heading_only": false
+      }
+    ]
+  },
+  "document_comparison": {
+    "elss-lock-in": {
+      "source_url": "https://investor.sebi.gov.in/elss.html",
+      "title": "SEBI \u2014 Equity Linked Savings Scheme (ELSS)",
+      "raw_html_path": "/Users/atul/Groww Project/data/raw/elss-lock-in.html",
+      "raw_html_bytes": 14884,
+      "as_of": "2026-12-16",
+      "original_document_text": "A Guide to ELSS (Equity-Linked Savings Scheme)\nA Guide to ELSS (Equity-Linked Savings Scheme)\nEquity-Linked Savings Scheme (ELSS) is a type of mutual fund designed specifically for individuals seeking tax savings under Section 80C of the Income Tax Act, 1961. These funds primarily invest in equity and equity-related instruments, offering the potential for high returns along with the added advantage of tax deductions.\nELSS has gained popularity due to its dual advantage of tax efficiency and wealth creation over the long term. It is an ideal choice for those who are comfortable with market-linked investments and aim to build wealth while saving on taxes.\nMeaning of ELSS\nAn ELSS is a diversified equity mutual fund where at least 80% of the corpus is invested in equity and equity-related instruments. It has a lock-in period of three years, which is the shortest among all tax-saving investment options under Section 80C. The returns, though not guaranteed, are market-linked and have the potential to outperform traditional savings instruments in the long run.\nHow ELSS Works\n- Investment: Investors can invest a lump sum or opt for a Systematic Investment Plan (SIP) to contribute small amounts regularly.\n- Lock-in Period: Once invested, the amount is locked in for three years. During this period, you cannot withdraw the funds.\n- Market Linkage: The returns depend on the performance of the equity markets as the fund manager invests in a mix of stocks across various sectors of market.\n- Tax Deduction: Under Section 80C, an investment of up to \u20b91.5 lakh in ELSS qualifies for a tax deduction in a financial year.\n- Redemption: After the lock-in period, the investor can redeem the units or continue holding them for further growth.\nBenefits of ELSS\n- Tax Savings : ELSS is a preferred option for those looking to reduce their taxable income.\n- Wealth Creation : By investing in equities, ELSS has the potential to generate inflation-beating returns.\n- Discipline : The lock-in period ensures disciplined investing and prevents impulsive withdrawals.\n- Flexibility : Investors can opt for SIP or lump sum investments, depending on their financial goals and cash flow.\n- Professional Management : The fund is managed by experienced professionals, ensuring informed investment decisions\nKey Features of ELSS\n- Equity Exposure: Invests predominantly in equity and equity-related instruments.\n- Minimum Investment: Investors can start with as low as Rs. 500.\n- Risk Factor: Being equity-based, it comes with market risks, which can be mitigated through long-term investment.\n- Growth and Dividend Options: Investors can choose between growth (capital appreciation) and dividend (periodic pay-outs) options.\n- Tax Efficiency: Provides dual tax benefits under Section 80C and through LTCG tax exemptions.",
+      "original_document_chars": 2812,
+      "extracted_sections": [
+        {
+          "heading": "a-guide-to-elss-equity-linked-savings-scheme",
+          "heading_text": "A Guide to ELSS (Equity-Linked Savings Scheme)",
+          "chars": 616,
+          "preview": "A Guide to ELSS (Equity-Linked Savings Scheme)\n\nEquity-Linked Savings Scheme (ELSS) is a type of mutual fund designed specifically for individuals seeking tax savings under Section 80C of the Income Tax Act, 1961. These funds primarily inve"
+        },
+        {
+          "heading": "meaning-of-elss",
+          "heading_text": "Meaning of ELSS",
+          "chars": 408,
+          "preview": "Meaning of ELSS\n\nAn ELSS is a diversified equity mutual fund where at least 80% of the corpus is invested in equity and equity-related instruments. It has a lock-in period of three years, which is the shortest among all tax-saving investmen"
+        },
+        {
+          "heading": "how-elss-works",
+          "heading_text": "How ELSS Works",
+          "chars": 426,
+          "preview": "How ELSS Works\n\nInvestment: Investors can invest a lump sum or opt for a Systematic Investment Plan (SIP) to contribute small amounts regularly.\n\nLock-in Period: Once invested, the amount is locked in for three years. During this period, yo"
+        },
+        {
+          "heading": "how-elss-works",
+          "heading_text": "Tax Deduction: Under Section 80C, an investment of up to \u20b91.5 lakh in ELSS qualifies for a tax deduction in a financial year.",
+          "chars": 243,
+          "preview": "Tax Deduction: Under Section 80C, an investment of up to \u20b91.5 lakh in ELSS qualifies for a tax deduction in a financial year.\n\nRedemption: After the lock-in period, the investor can redeem the units or continue holding them for further grow"
+        },
+        {
+          "heading": "benefits-of-elss",
+          "heading_text": "Benefits of ELSS",
+          "chars": 430,
+          "preview": "Benefits of ELSS\n\nTax Savings : ELSS is a preferred option for those looking to reduce their taxable income.\n\nWealth Creation : By investing in equities, ELSS has the potential to generate inflation-beating returns.\n\nDiscipline : The lock-i"
+        },
+        {
+          "heading": "benefits-of-elss",
+          "heading_text": "Professional Management : The fund is managed by experienced professionals, ensuring informed investment decisions",
+          "chars": 114,
+          "preview": "Professional Management : The fund is managed by experienced professionals, ensuring informed investment decisions"
+        },
+        {
+          "heading": "key-features-of-elss",
+          "heading_text": "Key Features of ELSS",
+          "chars": 413,
+          "preview": "Key Features of ELSS\n\nEquity Exposure: Invests predominantly in equity and equity-related instruments.\n\nMinimum Investment: Investors can start with as low as Rs. 500.\n\nRisk Factor: Being equity-based, it comes with market risks, which can "
+        },
+        {
+          "heading": "key-features-of-elss",
+          "heading_text": "Tax Efficiency: Provides dual tax benefits under Section 80C and through LTCG tax exemptions.",
+          "chars": 93,
+          "preview": "Tax Efficiency: Provides dual tax benefits under Section 80C and through LTCG tax exemptions."
+        }
+      ],
+      "chunks": [
+        {
+          "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+          "section": "a-guide-to-elss-equity-linked-savings-scheme",
+          "chars": 616,
+          "source_url": "https://investor.sebi.gov.in/elss.html",
+          "title": "SEBI \u2014 Equity Linked Savings Scheme (ELSS)",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "A Guide to ELSS (Equity-Linked Savings Scheme)\n\nEquity-Linked Savings Scheme (ELSS) is a type of mutual fund designed specifically for individuals seeking tax savings under Section 80C of the Income Tax Act, 1961. These funds primarily invest in equity and equity-related instruments, offering the potential for high returns along with the added advantage of tax deductions.\n\nELSS has gained popularity due to its dual advantage of tax efficiency and wealth creation over the long term. It is an ideal choice for those who are comfortable with market-linked investments and aim to build wealth while saving on taxes."
+        },
+        {
+          "chunk_id": "elss-lock-in:meaning-of-elss",
+          "section": "meaning-of-elss",
+          "chars": 408,
+          "source_url": "https://investor.sebi.gov.in/elss.html",
+          "title": "SEBI \u2014 Equity Linked Savings Scheme (ELSS)",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Meaning of ELSS\n\nAn ELSS is a diversified equity mutual fund where at least 80% of the corpus is invested in equity and equity-related instruments. It has a lock-in period of three years, which is the shortest among all tax-saving investment options under Section 80C. The returns, though not guaranteed, are market-linked and have the potential to outperform traditional savings instruments in the long run."
+        },
+        {
+          "chunk_id": "elss-lock-in:how-elss-works:0",
+          "section": "how-elss-works",
+          "chars": 426,
+          "source_url": "https://investor.sebi.gov.in/elss.html",
+          "title": "SEBI \u2014 Equity Linked Savings Scheme (ELSS)",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "How ELSS Works\n\nInvestment: Investors can invest a lump sum or opt for a Systematic Investment Plan (SIP) to contribute small amounts regularly.\n\nLock-in Period: Once invested, the amount is locked in for three years. During this period, you cannot withdraw the funds.\n\nMarket Linkage: The returns depend on the performance of the equity markets as the fund manager invests in a mix of stocks across various sectors of market."
+        },
+        {
+          "chunk_id": "elss-lock-in:how-elss-works:1",
+          "section": "how-elss-works",
+          "chars": 243,
+          "source_url": "https://investor.sebi.gov.in/elss.html",
+          "title": "SEBI \u2014 Equity Linked Savings Scheme (ELSS)",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Tax Deduction: Under Section 80C, an investment of up to \u20b91.5 lakh in ELSS qualifies for a tax deduction in a financial year.\n\nRedemption: After the lock-in period, the investor can redeem the units or continue holding them for further growth."
+        },
+        {
+          "chunk_id": "elss-lock-in:benefits-of-elss:0",
+          "section": "benefits-of-elss",
+          "chars": 430,
+          "source_url": "https://investor.sebi.gov.in/elss.html",
+          "title": "SEBI \u2014 Equity Linked Savings Scheme (ELSS)",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Benefits of ELSS\n\nTax Savings : ELSS is a preferred option for those looking to reduce their taxable income.\n\nWealth Creation : By investing in equities, ELSS has the potential to generate inflation-beating returns.\n\nDiscipline : The lock-in period ensures disciplined investing and prevents impulsive withdrawals.\n\nFlexibility : Investors can opt for SIP or lump sum investments, depending on their financial goals and cash flow."
+        },
+        {
+          "chunk_id": "elss-lock-in:benefits-of-elss:1",
+          "section": "benefits-of-elss",
+          "chars": 114,
+          "source_url": "https://investor.sebi.gov.in/elss.html",
+          "title": "SEBI \u2014 Equity Linked Savings Scheme (ELSS)",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Professional Management : The fund is managed by experienced professionals, ensuring informed investment decisions"
+        },
+        {
+          "chunk_id": "elss-lock-in:key-features-of-elss:0",
+          "section": "key-features-of-elss",
+          "chars": 413,
+          "source_url": "https://investor.sebi.gov.in/elss.html",
+          "title": "SEBI \u2014 Equity Linked Savings Scheme (ELSS)",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Key Features of ELSS\n\nEquity Exposure: Invests predominantly in equity and equity-related instruments.\n\nMinimum Investment: Investors can start with as low as Rs. 500.\n\nRisk Factor: Being equity-based, it comes with market risks, which can be mitigated through long-term investment.\n\nGrowth and Dividend Options: Investors can choose between growth (capital appreciation) and dividend (periodic pay-outs) options."
+        },
+        {
+          "chunk_id": "elss-lock-in:key-features-of-elss:1",
+          "section": "key-features-of-elss",
+          "chars": 93,
+          "source_url": "https://investor.sebi.gov.in/elss.html",
+          "title": "SEBI \u2014 Equity Linked Savings Scheme (ELSS)",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Tax Efficiency: Provides dual tax benefits under Section 80C and through LTCG tax exemptions."
+        }
+      ]
+    },
+    "capital-gains-statement": {
+      "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+      "title": "AMFI \u2014 How to get a capital gains statement",
+      "raw_html_path": "/Users/atul/Groww Project/data/raw/capital-gains-statement.html",
+      "raw_html_bytes": 126640,
+      "as_of": "2026-12-16",
+      "original_document_text": "How to Get Capital Gain Statement for Mutual Funds?\n1min 45 seconds read\nA mutual fund Capital Gain/Loss Statement is an important document that summarises the profits or losses you've made within a specific period. It provides details on gains or losses, which are crucial for both tax filing and evaluating your investments. Typically, it includes information such as:\n- Asset Class (Equity, Debt or any other category)\n- Type of Gain (long-term or short-term)\n- Transaction Details\n- Net Gain or Loss\u00a0\nHere's how you can obtain your Capital Gain Statement using different methods:\nMutual Fund Houses\nTo check your capital gains statements for a mutual fund company\u2019s portal:\n> Go to the official website of your mutual fund company.\n> Log in using your user ID or folio number.\n> Download your capital gains report.\u00a0\nCAMS Portal\nTo access your Capital Gain Statement through CAMS:\n> Visit www.camsonline.com and accept the terms and conditions.\n> Navigate to 'Services for INVESTORS' and click on 'View More' under Statements.\n> Select 'Capital Gain/Loss Statement.'\n> Fill out the form with your PAN and registered email ID.\n> Choose the financial years you need (up to three consecutive years).\n> Select your mutual fund holdings from the dropdown list or choose 'All Mutual Funds.'\n> Opt for delivery via \"Email an encrypted attachment.\"\n> Set a password for the attachment and submit the form.\n> Receive the encrypted PDF statement in your email, which you can access using the password you set.\nKFintech Portal\nTo access your Capital Gain Statement via Karvy:\n> Visit https://mfs.kfintech.com/mfs/\n> Choose 'Retail Investor' from the Login dropdown menu.\n> Navigate to 'Investor Statement and Report' and select 'Capital Gains Statement.'\n> Choose 'Consolidated Capital Gains Statement.'\n> Fill out the form with your details, select the desired financial years, choose your mutual fund holdings, opt for email delivery with an encrypted attachment, set a password, and submit.\n> You'll receive the statement in your email once processed.\nOnline Platforms\nMany investors use various online platforms to manage their mutual fund investments, which often provide easy access to Capital Gain Statements.\nHere\u2019s how you can get yours:\n> Visit the website or app of your chosen online platform and log in.\n> Navigate to the \"Portfolio\" or \"Reports\" section. Look for the option labelled \"Capital Gain Statement.\"\n> Choose the specific financial year or period you're interested in.\n> Once selected, you can typically generate or download the statement in PDF format.\nDisclaimer\nMutual Fund investments are subject to market risks, read all scheme related documents carefully.",
+      "original_document_chars": 2678,
+      "extracted_sections": [
+        {
+          "heading": "how-to-get-capital-gain-statement-for-mutual-funds",
+          "heading_text": "How to Get Capital Gain Statement for Mutual Funds?",
+          "chars": 422,
+          "preview": "How to Get Capital Gain Statement for Mutual Funds?\n\n1min 45 seconds read\n\nA mutual fund Capital Gain/Loss Statement is an important document that summarises the profits or losses you've made within a specific period. It provides details on"
+        },
+        {
+          "heading": "how-to-get-capital-gain-statement-for-mutual-funds",
+          "heading_text": "Type of Gain (long-term or short-term)",
+          "chars": 177,
+          "preview": "Type of Gain (long-term or short-term)\n\nTransaction Details\n\nNet Gain or Loss\n\nHere's how you can obtain your Capital Gain Statement using different methods:\n\nMutual Fund Houses"
+        },
+        {
+          "heading": "mutual-fund-houses",
+          "heading_text": "Mutual Fund Houses",
+          "chars": 251,
+          "preview": "Mutual Fund Houses\n\nTo check your capital gains statements for a mutual fund company\u2019s portal:\n\n> Go to the official website of your mutual fund company.\n\n> Log in using your user ID or folio number.\n\n> Download your capital gains report.\n\n"
+        },
+        {
+          "heading": "cams-portal",
+          "heading_text": "CAMS Portal",
+          "chars": 474,
+          "preview": "CAMS Portal\n\nTo access your Capital Gain Statement through CAMS:\n\n> Visit www.camsonline.com and accept the terms and conditions.\n\n> Navigate to 'Services for INVESTORS' and click on 'View More' under Statements.\n\n> Select 'Capital Gain/Los"
+        },
+        {
+          "heading": "cams-portal",
+          "heading_text": "> Opt for delivery via \"Email an encrypted attachment.\"",
+          "chars": 233,
+          "preview": "> Opt for delivery via \"Email an encrypted attachment.\"\n\n> Set a password for the attachment and submit the form.\n\n> Receive the encrypted PDF statement in your email, which you can access using the password you set.\n\nKFintech Portal"
+        },
+        {
+          "heading": "kfintech-portal",
+          "heading_text": "KFintech Portal",
+          "chars": 488,
+          "preview": "KFintech Portal\n\nTo access your Capital Gain Statement via Karvy:\n\n> Visit https://mfs.kfintech.com/mfs/\n\n> Choose 'Retail Investor' from the Login dropdown menu.\n\n> Navigate to 'Investor Statement and Report' and select 'Capital Gains Stat"
+        },
+        {
+          "heading": "kfintech-portal",
+          "heading_text": "> You'll receive the statement in your email once processed.",
+          "chars": 78,
+          "preview": "> You'll receive the statement in your email once processed.\n\nOnline Platforms"
+        },
+        {
+          "heading": "online-platforms",
+          "heading_text": "Online Platforms",
+          "chars": 442,
+          "preview": "Online Platforms\n\nMany investors use various online platforms to manage their mutual fund investments, which often provide easy access to Capital Gain Statements.\n\nHere\u2019s how you can get yours:\n\n> Visit the website or app of your chosen onl"
+        },
+        {
+          "heading": "online-platforms",
+          "heading_text": "> Once selected, you can typically generate or download the statement in PDF format.",
+          "chars": 96,
+          "preview": "> Once selected, you can typically generate or download the statement in PDF format.\n\nDisclaimer"
+        },
+        {
+          "heading": "disclaimer",
+          "heading_text": "Disclaimer",
+          "chars": 109,
+          "preview": "Disclaimer\n\nMutual Fund investments are subject to market risks, read all scheme related documents carefully."
+        }
+      ],
+      "chunks": [
+        {
+          "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0",
+          "section": "how-to-get-capital-gain-statement-for-mutual-funds",
+          "chars": 422,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "How to Get Capital Gain Statement for Mutual Funds?\n\n1min 45 seconds read\n\nA mutual fund Capital Gain/Loss Statement is an important document that summarises the profits or losses you've made within a specific period. It provides details on gains or losses, which are crucial for both tax filing and evaluating your investments. Typically, it includes information such as:\n\nAsset Class (Equity, Debt or any other category)"
+        },
+        {
+          "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+          "section": "how-to-get-capital-gain-statement-for-mutual-funds",
+          "chars": 177,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Type of Gain (long-term or short-term)\n\nTransaction Details\n\nNet Gain or Loss\n\nHere's how you can obtain your Capital Gain Statement using different methods:\n\nMutual Fund Houses"
+        },
+        {
+          "chunk_id": "capital-gains-statement:mutual-fund-houses",
+          "section": "mutual-fund-houses",
+          "chars": 251,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Mutual Fund Houses\n\nTo check your capital gains statements for a mutual fund company\u2019s portal:\n\n> Go to the official website of your mutual fund company.\n\n> Log in using your user ID or folio number.\n\n> Download your capital gains report.\n\nCAMS Portal"
+        },
+        {
+          "chunk_id": "capital-gains-statement:cams-portal:0",
+          "section": "cams-portal",
+          "chars": 474,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "CAMS Portal\n\nTo access your Capital Gain Statement through CAMS:\n\n> Visit www.camsonline.com and accept the terms and conditions.\n\n> Navigate to 'Services for INVESTORS' and click on 'View More' under Statements.\n\n> Select 'Capital Gain/Loss Statement.'\n\n> Fill out the form with your PAN and registered email ID.\n\n> Choose the financial years you need (up to three consecutive years).\n\n> Select your mutual fund holdings from the dropdown list or choose 'All Mutual Funds.'"
+        },
+        {
+          "chunk_id": "capital-gains-statement:cams-portal:1",
+          "section": "cams-portal",
+          "chars": 233,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "> Opt for delivery via \"Email an encrypted attachment.\"\n\n> Set a password for the attachment and submit the form.\n\n> Receive the encrypted PDF statement in your email, which you can access using the password you set.\n\nKFintech Portal"
+        },
+        {
+          "chunk_id": "capital-gains-statement:kfintech-portal:0",
+          "section": "kfintech-portal",
+          "chars": 488,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "KFintech Portal\n\nTo access your Capital Gain Statement via Karvy:\n\n> Visit https://mfs.kfintech.com/mfs/\n\n> Choose 'Retail Investor' from the Login dropdown menu.\n\n> Navigate to 'Investor Statement and Report' and select 'Capital Gains Statement.'\n\n> Choose 'Consolidated Capital Gains Statement.'\n\n> Fill out the form with your details, select the desired financial years, choose your mutual fund holdings, opt for email delivery with an encrypted attachment, set a password, and submit."
+        },
+        {
+          "chunk_id": "capital-gains-statement:kfintech-portal:1",
+          "section": "kfintech-portal",
+          "chars": 78,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "> You'll receive the statement in your email once processed.\n\nOnline Platforms"
+        },
+        {
+          "chunk_id": "capital-gains-statement:online-platforms:0",
+          "section": "online-platforms",
+          "chars": 442,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Online Platforms\n\nMany investors use various online platforms to manage their mutual fund investments, which often provide easy access to Capital Gain Statements.\n\nHere\u2019s how you can get yours:\n\n> Visit the website or app of your chosen online platform and log in.\n\n> Navigate to the \"Portfolio\" or \"Reports\" section. Look for the option labelled \"Capital Gain Statement.\"\n\n> Choose the specific financial year or period you're interested in."
+        },
+        {
+          "chunk_id": "capital-gains-statement:online-platforms:1",
+          "section": "online-platforms",
+          "chars": 96,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "> Once selected, you can typically generate or download the statement in PDF format.\n\nDisclaimer"
+        },
+        {
+          "chunk_id": "capital-gains-statement:disclaimer",
+          "section": "disclaimer",
+          "chars": 109,
+          "source_url": "https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds",
+          "title": "AMFI \u2014 How to get a capital gains statement",
+          "as_of": "2026-12-16",
+          "heading_only": false,
+          "text": "Disclaimer\n\nMutual Fund investments are subject to market risks, read all scheme related documents carefully."
+        }
+      ]
+    }
+  },
+  "production_chunks_sha256": "77b76879407fde15ec93dc21e4bdfcec86cb305398fd3df1a28baf9e87336f0c"
+}

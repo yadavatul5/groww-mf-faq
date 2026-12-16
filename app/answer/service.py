@@ -16,7 +16,7 @@ from app.answer.compose import (
     format_footer,
 )
 from app.answer.guard import guard_sentences, template_sentence
-from app.answer.llm import LLMClient, LLMError, LLMNotConfigured
+from app.answer.llm import LLMClient, LLMError, LLMNotConfigured, TokenUsage
 from app.answer.prompt import completion_token_budget
 from app.answer.retrieve import (
     CANONICAL_ATTRIBUTES,
@@ -58,6 +58,8 @@ class AskOutcome:
     sentence_source: str | None = None  # "model" | "template" | None
     scheme_id: str | None = None
     citation_host: str | None = None
+    # Present only when Groq returned a usage object (never logged with Q/A).
+    token_usage: TokenUsage | None = None
 
 
 def _citation_host(url: str) -> str | None:
@@ -127,12 +129,16 @@ def _call_model(
     question: str,
     retrieval: RetrievalResult,
     settings: Settings,
-) -> list[str]:
+) -> tuple[list[str], TokenUsage | None]:
     budget = completion_token_budget(
         retrieval.target,
         configured_max=settings.llm_max_tokens,
     )
-    return llm.generate_sentences(question, retrieval, max_tokens=budget)
+    sentences = llm.generate_sentences(question, retrieval, max_tokens=budget)
+    usage = getattr(llm, "last_token_usage", None)
+    if usage is not None and not isinstance(usage, TokenUsage):
+        usage = None
+    return sentences, usage
 
 
 def answer_question(
@@ -194,13 +200,16 @@ def answer_question(
             citation_host=_citation_host(body.citation.url),
         )
 
-    # 5. Model (optional) → guards → template / unsupported fallback.
-    # Lumpsum "allowed?" answers are fixed fact-row copy (avoid terse model output).
-    if retrieval.attribute == "min_lumpsum" and _has_attribute_template(retrieval):
+    # 5. Template-first for Path A canonical attributes (Phase 10C).
+    # Skip Groq entirely when template_sentence already has the fact-row value —
+    # including category — even when an API key is configured.
+    if _has_attribute_template(retrieval):
         return _template_outcome(retrieval)
 
+    # 6. Model for Path B / Path C (no fact-row template) → guards → unsupported.
     raw_sentences: list[str] | None = None
     model_error: Exception | None = None
+    token_usage: TokenUsage | None = None
 
     if llm is None and not settings.llm_configured:
         model_error = LLMNotConfigured("LLM not configured")
@@ -215,9 +224,14 @@ def answer_question(
 
     if llm is not None and model_error is None:
         try:
-            raw_sentences = _call_model(llm, question, retrieval, settings)
+            raw_sentences, token_usage = _call_model(
+                llm, question, retrieval, settings
+            )
         except LLMError as exc:
             model_error = exc
+            token_usage = getattr(llm, "last_token_usage", None)
+            if token_usage is not None and not isinstance(token_usage, TokenUsage):
+                token_usage = None
             logger.info(
                 "llm_failed target=%s reason=%s",
                 retrieval.target,
@@ -225,6 +239,13 @@ def answer_question(
             )
 
     if raw_sentences is not None:
+        # Path B may put the section text in ``value`` as well as passages;
+        # include value/category so the number/label guards see the same SOURCE.
+        extra_texts: list[str] = []
+        if retrieval.value is not None:
+            extra_texts.append(str(retrieval.value))
+        if retrieval.category is not None:
+            extra_texts.append(retrieval.category)
         guarded = guard_sentences(
             raw_sentences,
             citation_url=retrieval.source_url,
@@ -232,6 +253,7 @@ def answer_question(
             fact=retrieval.fact,
             attribute=retrieval.attribute,
             passages=retrieval.passage_texts,
+            extra_texts=extra_texts,
         )
         if guarded.ok and guarded.sentences:
             body = _factual_body(sentences=guarded.sentences, retrieval=retrieval)
@@ -240,12 +262,11 @@ def answer_question(
                 sentence_source="model",
                 scheme_id=retrieval.scheme_id or intent.scheme_id,
                 citation_host=_citation_host(retrieval.source_url),
+                token_usage=token_usage,
             )
 
     # Guard failure / empty / model missing — architecture §6.10.
-    if _has_attribute_template(retrieval):
-        return _template_outcome(retrieval)
-
+    # Path A attributes already returned above; this is Path B/C only.
     if model_error is not None:
         # Objective / general docs have no fact-row template → 502.
         raise ModelUnavailableError(
@@ -257,4 +278,5 @@ def answer_question(
         body=body,
         scheme_id=retrieval.scheme_id or intent.scheme_id,
         citation_host=_citation_host(body.citation.url),
+        token_usage=token_usage,
     )

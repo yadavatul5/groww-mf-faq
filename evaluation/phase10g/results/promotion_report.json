@@ -1,0 +1,49 @@
+{
+  "phase": "10G",
+  "status": "promoted",
+  "backup": {
+    "created_at": "20261216T130717Z",
+    "backup_dir": "/Users/atul/Groww Project/data/backups/pre_10g_20261216T130717Z",
+    "backup_collection": "mf_faq_chunks_backup_pre_10g",
+    "backup_collection_count": 77,
+    "previous_production_collection": "mf_faq_chunks",
+    "previous_chunk_count": 77,
+    "previous_chunks_sha256": "77b76879407fde15ec93dc21e4bdfcec86cb305398fd3df1a28baf9e87336f0c",
+    "previous_meta_sha256": "58c329b0d1f8eac75a2505e7df995392e6a1d1d118c709b64c2d37262f2f3359",
+    "staging_chunks_sha256": "e478e1a933a5c893f0c1f302651fbae4ca1e2ecebc9c5c902146dd3b1205c4b7",
+    "staging_collection": "mf_faq_chunks_staging_10g",
+    "promoted_chunk_count": 88,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "retrieval_top_k": 4,
+    "retrieval_min_score": 0.45
+  },
+  "verification": {
+    "chunk_count_parquet": 88,
+    "chunk_count_chroma": 88,
+    "chunk_count_meta": 88,
+    "scheme_chunk_count": 70,
+    "general_doc_chunk_count": 18,
+    "backup_collection_count": 77,
+    "meta": {
+      "built_at": "2026-12-16T13:07:17.323902Z",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "fact_count": 5,
+      "chunk_count": 88,
+      "chroma_path": "data/chroma_db",
+      "chroma_collection": "mf_faq_chunks",
+      "last_facts_refresh_at": "2026-12-16T08:47:39.733618Z",
+      "last_chunks_reindex_at": "2026-12-16T13:07:17.323902Z",
+      "last_refresh_mode": "daily",
+      "refresh_skipped_embed": false,
+      "phase_10g_promoted_at": "2026-12-16T13:07:17.323902Z",
+      "phase_10g_backup_dir": "/Users/atul/Groww Project/data/backups/pre_10g_20261216T130717Z",
+      "phase_10g_backup_collection": "mf_faq_chunks_backup_pre_10g"
+    }
+  },
+  "production_chunks_sha256": "e478e1a933a5c893f0c1f302651fbae4ca1e2ecebc9c5c902146dd3b1205c4b7",
+  "constraints_unchanged": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "retrieval_top_k": 4,
+    "retrieval_min_score": 0.45
+  }
+}

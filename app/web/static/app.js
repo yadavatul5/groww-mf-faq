@@ -237,6 +237,16 @@
         retry: false,
       };
     }
+    if (status === 429) {
+      return {
+        title: "Too many questions",
+        message:
+          typeof detail === "string"
+            ? detail
+            : "Please wait a minute and try again.",
+        retry: true,
+      };
+    }
     if (status === 502) {
       return {
         title: "Model unavailable (502)",

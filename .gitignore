@@ -17,6 +17,7 @@ build/
 # GitHub Actions corpus-refresh force-adds facts/chunks/meta/chroma on success;
 # data/raw/ stays local-only.
 data/raw/
+data/backups/
 data/facts.parquet
 data/chunks.parquet
 data/chroma_db/

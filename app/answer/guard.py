@@ -1,8 +1,37 @@
-"""Answer guards and fact-row template sentences (architecture §6.10)."""
+"""Answer guards and fact-row template sentences (architecture §6.10).
+
+What these guards **can** verify on model output (Path B / Path C):
+
+- Sentence count (1–3 non-empty sentences).
+- No URL-like tokens in the answer body; citation host must match the
+  pre-chosen allowlisted source URL.
+- Every numeric figure in the answer appears in the **relevant** source
+  texts for this request (retrieved passages / value; for Path A attribute
+  answers that still hit the guard, the fact-row fields for that attribute).
+- Currency symbols, thousands separators, percent signs, and common Unicode
+  digit / punctuation variants normalize to the same float before compare.
+- Generated text must not contain investment-advice or scheme-comparison
+  phrasing, even if those phrases appear in SOURCE or the question.
+- Discrete riskometer-style labels mentioned in the answer must also appear
+  in the retrieved source text (catches “Low risk” when SOURCE says
+  “Very High”).
+
+What they **cannot** reliably guarantee:
+
+- Full semantic faithfulness — paraphrases that invent non-numeric claims
+  without using a watched label or a new number can still pass.
+- Completeness — an answer may omit material facts from SOURCE.
+- Prompt-injection resistance beyond instruction text + policy phrases;
+  adversarial wording without advice/compare/URL/number tells can slip through.
+- That SOURCE itself is correct or sufficient (insufficient retrieval still
+  correctly falls through to the fixed unsupported reply when the model
+  returns an empty list or the guard rejects).
+"""
 
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 from urllib.parse import urlparse
@@ -10,12 +39,83 @@ from urllib.parse import urlparse
 from app.corpus.schema import FactRow
 from app.corpus.sources import host_allowed
 
-# Digit sequences with optional decimals and optional trailing %.
-_NUMBER_RE = re.compile(r"\d+(?:\.\d+)?%?")
+# Digits with optional grouping commas, decimals, trailing %, optional currency.
+_NUMBER_RE = re.compile(
+    r"(?i)(?:₹|rs\.?|inr)?\s*"
+    r"(\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)(%?)"
+)
 
 # URL-ish tokens that must not appear in the answer body.
-_URL_BODY_RE = re.compile(r"(?i)(https?://|www\.|\.com\b)")
+_URL_BODY_RE = re.compile(r"(?i)(https?://|www\.|\.com\b|\.in\b|\.org\b)")
 
+# Advice / recommendation language in *generated* answers (gate already
+# blocks many of these in the question; the model must not introduce them).
+_ADVICE_RE = re.compile(
+    r"(?i)\b("
+    r"should\s+(?:you\s+)?invest|shall\s+i\s+invest|"
+    r"recommend(?:ed|ation)?|suggest(?:ion|ed)?|"
+    r"worth\s+buying|good\s+time\s+to\s+buy|must\s+buy|"
+    r"buy\s+this\s+fund|suitable\s+for\s+you|ideal\s+for\s+you|"
+    r"you\s+should\s+buy|investment\s+advice"
+    r")\b"
+)
+
+_COMPARISON_RE = re.compile(
+    r"(?i)\b("
+    r"better\s+than|worse\s+than|superior\s+to|inferior\s+to|"
+    r"prefer\s+over|outperform(?:s|ed)?|which\s+is\s+better|"
+    r"best\s+fund|stronger\s+than|weaker\s+than"
+    r")\b"
+)
+
+# Discrete labels: if the answer asserts one, SOURCE must contain it.
+_RISK_LABELS: tuple[str, ...] = (
+    "very high",
+    "moderately high",
+    "moderate low",
+    "moderately low",
+    "low to moderate",
+    "moderate",
+    "high",
+    "low",
+)
+
+# Map fullwidth / Arabic-Indic digits and common Unicode punctuation.
+_DIGIT_TRANSLATION = str.maketrans(
+    {
+        "０": "0",
+        "１": "1",
+        "２": "2",
+        "３": "3",
+        "４": "4",
+        "５": "5",
+        "６": "6",
+        "７": "7",
+        "８": "8",
+        "９": "9",
+        "٠": "0",
+        "١": "1",
+        "٢": "2",
+        "٣": "3",
+        "٤": "4",
+        "٥": "5",
+        "٦": "6",
+        "٧": "7",
+        "٨": "8",
+        "٩": "9",
+        "％": "%",
+        "，": ",",
+        "､": ",",
+        "٫": ".",
+        "−": "-",
+        "–": "-",
+        "—": "-",
+        "‑": "-",
+        "\u00a0": " ",
+        "\u202f": " ",
+        "\u2009": " ",
+    }
+)
 
 ATTRIBUTE_LABELS: dict[str, str] = {
     "expense_ratio": "the total expense ratio",
@@ -29,6 +129,7 @@ ATTRIBUTE_LABELS: dict[str, str] = {
     "aum": "the fund size (AUM)",
     "fund_managers": "the fund manager",
     "inception_date": "the inception date",
+    "category": "the scheme category",
 }
 
 
@@ -41,17 +142,30 @@ class GuardResult:
     reason: str | None = None
 
 
+def normalize_numeric_text(text: str) -> str:
+    """Normalize Unicode digits/punctuation so number extraction is stable."""
+    folded = unicodedata.normalize("NFKC", text)
+    return folded.translate(_DIGIT_TRANSLATION)
+
+
 def parse_number_token(token: str) -> float:
     """Parse a matched number token to a float (``1%`` and ``1.00%`` → ``1.0``)."""
-    raw = token.strip()
+    raw = normalize_numeric_text(token).strip()
+    raw = re.sub(r"(?i)^(?:₹|rs\.?|inr)\s*", "", raw)
     if raw.endswith("%"):
         raw = raw[:-1]
+    raw = raw.replace(",", "")
     return float(raw)
 
 
 def extract_numbers(text: str) -> list[float]:
     """Return every numeric value found in ``text`` (order preserved, duplicates kept)."""
-    return [parse_number_token(m.group(0)) for m in _NUMBER_RE.finditer(text)]
+    normalized = normalize_numeric_text(text)
+    values: list[float] = []
+    for match in _NUMBER_RE.finditer(normalized):
+        number, percent = match.group(1), match.group(2) or ""
+        values.append(parse_number_token(number + percent))
+    return values
 
 
 def number_set(text: str) -> set[float]:
@@ -59,7 +173,12 @@ def number_set(text: str) -> set[float]:
 
 
 def fact_row_source_text(fact: FactRow, attribute: str | None = None) -> str:
-    """Concatenate fact fields that may legally supply numbers for the guard."""
+    """Concatenate fact fields that may legally supply numbers for the guard.
+
+    When ``attribute`` is set (Path A), include the full row plus attribute
+    formatting helpers. Callers for Path B/C should prefer passages instead of
+    this helper so unrelated NAV/AUM/TER figures cannot launder a hallucination.
+    """
     parts: list[str] = [
         fact.display_name,
         fact.category,
@@ -100,14 +219,20 @@ def allowed_numbers(
     passages: Iterable[str] = (),
     extra_texts: Iterable[str] = (),
 ) -> set[float]:
-    """Numeric values present in the retrieval payload for this request."""
+    """Numeric values present in the **relevant** retrieval payload.
+
+    Path A (``attribute`` set): fact-row fields for that request plus passages.
+    Path B / Path C (no attribute): passages and ``extra_texts`` only — not the
+    whole scheme row — so an objective/holdings answer cannot reuse an unrelated
+    TER or NAV digit from the fact row.
+    """
     allowed: set[float] = set()
-    if fact is not None:
-        allowed |= number_set(fact_row_source_text(fact, attribute))
     for passage in passages:
         allowed |= number_set(passage)
     for text in extra_texts:
         allowed |= number_set(text)
+    if fact is not None and attribute is not None:
+        allowed |= number_set(fact_row_source_text(fact, attribute))
     return allowed
 
 
@@ -177,6 +302,49 @@ def url_guard(text: str, citation_url: str, *, expected_source_url: str) -> Guar
     return GuardResult(ok=True, sentences=[text] if text else [])
 
 
+def policy_guard(text: str) -> GuardResult:
+    """Reject investment advice or scheme-comparison wording in generated answers."""
+    if _ADVICE_RE.search(text):
+        return GuardResult(ok=False, sentences=[], reason="advice_language")
+    if _COMPARISON_RE.search(text):
+        return GuardResult(ok=False, sentences=[], reason="comparison_language")
+    return GuardResult(ok=True, sentences=[text] if text else [])
+
+
+def _normalize_for_label_match(text: str) -> str:
+    folded = normalize_numeric_text(text).lower()
+    folded = re.sub(r"[^a-z0-9]+", " ", folded)
+    return f" {' '.join(folded.split())} "
+
+
+def _has_label(normalized_padded: str, label: str) -> bool:
+    """Whole-phrase match so ``low`` does not hit inside ``follow``."""
+    return f" {label} " in normalized_padded
+
+
+def label_grounding_guard(
+    text: str,
+    *,
+    passages: Iterable[str] = (),
+    extra_texts: Iterable[str] = (),
+) -> GuardResult:
+    """If the answer asserts a discrete risk label, require it in SOURCE text."""
+    source = _normalize_for_label_match(" ".join([*passages, *extra_texts]))
+    answer = _normalize_for_label_match(text)
+    if answer == "  ":
+        return GuardResult(ok=True, sentences=[text] if text else [])
+
+    # Longer labels first so "very high" wins over "high".
+    matched: str | None = None
+    for label in sorted(_RISK_LABELS, key=len, reverse=True):
+        if _has_label(answer, label):
+            matched = label
+            break
+    if matched is not None and not _has_label(source, matched):
+        return GuardResult(ok=False, sentences=[], reason="label_not_in_source")
+    return GuardResult(ok=True, sentences=[text] if text else [])
+
+
 def number_guard(
     text: str,
     *,
@@ -206,8 +374,9 @@ def guard_sentences(
     fact: FactRow | None = None,
     attribute: str | None = None,
     passages: Iterable[str] = (),
+    extra_texts: Iterable[str] = (),
 ) -> GuardResult:
-    """Run sentence → join → URL → number guards in order."""
+    """Run sentence → join → URL → policy → label → number guards in order."""
     sentences = sentence_guard(raw_sentences)
     if not sentences.ok:
         return sentences
@@ -217,11 +386,24 @@ def guard_sentences(
     if not urls.ok:
         return urls
 
+    policy = policy_guard(text)
+    if not policy.ok:
+        return policy
+
+    labels = label_grounding_guard(
+        text,
+        passages=passages,
+        extra_texts=extra_texts,
+    )
+    if not labels.ok:
+        return labels
+
     numbers = number_guard(
         text,
         fact=fact,
         attribute=attribute,
         passages=passages,
+        extra_texts=extra_texts,
     )
     if not numbers.ok:
         return numbers
@@ -264,6 +446,8 @@ def format_attribute_value(fact: FactRow, attribute: str) -> str:
         if not fact.inception_date:
             raise KeyError("inception_date is missing on the fact row")
         return fact.inception_date
+    if attribute == "category":
+        return fact.category
     raise KeyError(f"unknown canonical attribute: {attribute!r}")
 
 

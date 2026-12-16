@@ -21,6 +21,8 @@ ENV_VARS = [
     "LLM_TIMEOUT_SECONDS",
     "LLM_MAX_TOKENS",
     "QUESTION_MAX_CHARS",
+    "RATE_LIMIT_ASK_MAX_REQUESTS",
+    "RATE_LIMIT_ASK_WINDOW_SECONDS",
 ]
 
 
@@ -49,6 +51,8 @@ def test_defaults():
     assert s.llm_timeout_seconds == 20
     assert s.llm_max_tokens == 512
     assert s.question_max_chars == 500
+    assert s.rate_limit_ask_max_requests == 10
+    assert s.rate_limit_ask_window_seconds == 60
     assert s.llm_configured is False
 
 
@@ -95,6 +99,9 @@ def test_blank_values_are_unset(tmp_path):
         ("LLM_TIMEOUT_SECONDS", "-1"),
         ("LLM_MAX_TOKENS", "0"),
         ("LLM_MAX_TOKENS", "-5"),
+        ("RATE_LIMIT_ASK_MAX_REQUESTS", "0"),
+        ("RATE_LIMIT_ASK_WINDOW_SECONDS", "0"),
+        ("RATE_LIMIT_ASK_WINDOW_SECONDS", "-1"),
     ],
 )
 def test_invalid_thresholds(monkeypatch, name, value):

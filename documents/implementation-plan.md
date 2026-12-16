@@ -24,6 +24,7 @@ Each phase leaves the repository in a runnable, tested state before the next pha
 | 7 | Ask API | `app/api/ask.py`, `POST /api/ask` | **Done** | Phase 6 |
 | 8 | Frontend | `app/web/templates/`, `app/web/static/`, `GET /` | **Done** | Phase 3, Phase 7 |
 | 9 | End-to-end verification | Chroma verified, browser checks, `README.md` | **Done** | Phase 2F, Phase 8 |
+| 10 | Evaluation and production hardening | Baseline (10A); ask rate limit (10B); template-first cost (10C); intent gate (10D); general-document corpus fix (10G); grounding (10F); final verification + consolidated eval docs (10I) | **10A–10D, 10F, 10G, 10I done**; **10E + 10H deferred** | Phase 9 |
 
 ### Preservation rule (do not redo completed work)
 
@@ -32,7 +33,7 @@ Phases **0–9** are complete. **Post–Phase-9 corpus policy change (Groww-sour
 - Scheme `source_url` values are the five Groww Direct Growth URLs (fetch + cite). HDFC AMC scheme pages are no longer the scheme corpus.
 - Expanded fact fields: NAV, AUM, fund managers, inception; chunk sections for holdings and sector allocation.
 - `data/raw/` holds Groww scheme HTML (+ SEBI/AMFI docs) plus `fetch_manifest.json`.
-- `data/facts.parquet` has five Direct-plan fact rows; Chroma holds **77** chunks (scheme sections + general docs) with **384-dim** FastEmbed vectors (`BAAI/bge-small-en-v1.5`).
+- `data/facts.parquet` has five Direct-plan fact rows; Chroma holds **88** chunks after Phase 10G (70 scheme sections unchanged + 18 answer-bearing general-doc chunks) with **384-dim** FastEmbed vectors (`BAAI/bge-small-en-v1.5`). Pre-10G production (77 heading-era chunks) is recoverable from `data/backups/pre_10g_*` and Chroma collection `mf_faq_chunks_backup_pre_10g`.
 - `chunks.parquet` remains an optional audit mirror (documented in `README.md`).
 - Performance replies cite the named scheme’s Groww page (no return figures); snapshot NAV is a factual attribute.
 
@@ -114,7 +115,7 @@ Live Action: **Actions → Corpus refresh → Run workflow** (requires network t
   - `RETRIEVAL_TOP_K` (default `4`)
   - `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (optional at boot; required only when a factual answer has no fact-row template). Provider is Groq, base URL `https://api.groq.com/openai/v1`, model `openai/gpt-oss-120b`.
   - `LLM_TIMEOUT_SECONDS` (default `20`)
-  - `LLM_MAX_TOKENS` (default `300`)
+  - `LLM_MAX_TOKENS` (default `512`)
   - `QUESTION_MAX_CHARS` (default `500`)
 - `.gitignore` excluding `.env`, `.venv/`, `__pycache__/`, `.pytest_cache/`, `data/raw/`, `data/facts.parquet`, `data/chunks.parquet`, **`data/chroma_db/`**, and `data/corpus.meta.json`. `data/sources.yaml` stays tracked.
 - `app/config.py`
@@ -446,7 +447,7 @@ Do not call Groq or assemble the Ask response yet. Phase 6 wires retrieve → pr
 - `app/answer/prompt.py`, `app/answer/llm.py`, `app/answer/service.py` per architecture Sections 6.8–6.10.
 - Service order: PII → schemes → intent → fixed bodies → **Phase 5 retrieve** → model → guards → citation owned by server.
 - On canonical attributes, guard failure or missing LLM uses `template_sentence` from the fact row. On general docs, guard failure or empty sentences → `unsupported` (no second model call).
-- Token-aware defaults for Groq limits (30 RPM / 1K RPD / 8K TPM / 200K TPD): compact system prompt, clipped passages (≤500 chars each, ≤1000 total), adaptive `max_tokens` (120 attributes / 180 objective / 220 general, capped by `LLM_MAX_TOKENS`).
+- Token-aware defaults for Groq limits: compact system prompt, passage budgets aligned to `CHUNK_MAX_CHARS` (1200; Path C total 2×), adaptive `max_tokens` by target (capped by `LLM_MAX_TOKENS`, default **512**). Path A is template-first (Phase 10C) and normally skips Groq.
 
 ### Verification (passing)
 
@@ -516,15 +517,197 @@ Do not call Groq or assemble the Ask response yet. Phase 6 wires retrieve → pr
 
 ---
 
+## Phase 10 — Evaluation and Production Hardening
+
+Post-audit work. Phases 0–9 stay as they are. Phase 10 measures the running system, then hardens it. **10A, 10B, 10C, 10D, 10F, 10G, and 10I are implemented.** **10E** (Path C retune) and **10H** (resource monitoring) are **deferred**. All evaluation numbers live in [evals.md](./evals.md).
+
+The technical audit (read-only review of this repo) found no measured retrieval accuracy, paraphrase intent coverage that was never scored, Groq calls on questions that already have a fact-row template, no rate limit on `POST /api/ask`, and general-document chunks that need a real `bge-small` check rather than the CI fake embedder.
+
+### Frozen constraints (all of Phase 10A)
+
+Do not change, during 10A:
+
+- retrieval code (`app/answer/retrieve.py`, `app/corpus/chroma_store.py` search)
+- intent or PII rules (`app/gate/intent.py`, `app/gate/pii.py`, `app/gate/schemes.py`)
+- the embedding model (`BAAI/bge-small-en-v1.5`)
+- `RETRIEVAL_MIN_SCORE` (0.45) or `RETRIEVAL_TOP_K` (4)
+- answer generation, prompts, or guards
+- the production corpus (`data/facts.parquet`, `data/chunks.parquet`, `data/chroma_db/`, `data/corpus.meta.json`)
+
+Existing `FakeEmbedder` unit tests stay in place and remain the offline CI embedder. The baseline semantic run is a separate script and is not part of default `pytest`.
+
+### 10A — Baseline evaluation and benchmarking
+
+**Status: Done.** Repeatable dataset, scripts, and report. Numbers live in [evals.md](./evals.md) §4. Do not rebuild `evaluation/baseline/dataset.jsonl` between optimization runs unless the corpus snapshot itself is intentionally rebaselined.
+
+**Goal:** Record how the current gate and the three retrieval paths behave on a labeled set drawn from the verified corpus, using the real FastEmbed model and the persisted Chroma collection for Path C.
+
+**Method**
+
+- Gold labels are written by `evaluation/baseline/label.py` from `facts.parquet` and `chunks.parquet` only. That module does not import the retrieval engine, the intent gate, or Chroma.
+- A human spec assigns the question, the expected intent, the scheme ids, the path, and (for Path C) the section chunk ids after reading the stored text. The labeler then copies the fact value or chunk text into the frozen dataset and checks that the cited chunk exists.
+- The runner (`evaluation/baseline/run_baseline.py`) loads a byte copy of `data/chroma_db` so the production directory is not opened. Query vectors use `FastEmbedEmbedder`. Paths A and B call the existing exact lookups. Path C calls the existing filtered cosine search (`top_k=4`, `min_score=0.45`).
+- Official ranking cutoff: **K=1** for Path A and Path B (those paths return one exact chunk). **K=4** for Path C (production `RETRIEVAL_TOP_K`). Path C is also scored at K=1.
+- A Groq sample is a separate, capped set of questions. Token counts come from that call’s `usage` field. Questions the gate never sends to the model are recorded as unavailable, not as zeros.
+
+**Deliverables**
+
+- `evaluation/baseline/specs.py` — labeled questions (exact factual, paraphrased, general-document, ambiguous, unsupported, prohibited).
+- `evaluation/baseline/label.py`, `evaluation/baseline/build_dataset.py` — independent gold freeze.
+- `evaluation/baseline/dataset.jsonl`, `evaluation/baseline/dataset_meta.json` — frozen baseline.
+- `evaluation/baseline/metrics.py` — Hit Rate@K, Precision@K, Recall@K, MRR, false retrieval.
+- `evaluation/baseline/run_baseline.py` — repeatable runner.
+- `evaluation/baseline/results/baseline.json` — per-question outcomes from this run.
+- [evals.md](./evals.md) — consolidated metrics, failures, and reproduction commands.
+- `tests/test_baseline_metrics.py` — metric math and a check that the labeler does not import the retrieval engine. Does not replace `tests/test_embed.py`.
+
+**How to repeat**
+
+```bash
+python evaluation/baseline/build_dataset.py   # only when rebaselining gold from parquet
+python evaluation/baseline/run_baseline.py    # scores the frozen dataset; optional Groq sample
+pytest
+```
+
+`run_baseline.py` refuses to score if the embedding model, top K, or minimum score differ from the values stored in `dataset_meta.json`.
+
+### 10B — API rate limiting and abuse protection
+
+**Status: Done** (lightweight in-memory guard for a personal portfolio deploy).
+
+**Goal:** Put a simple limit in front of `POST /api/ask` so a public demo URL cannot burn Groq quota or scrape the corpus with a tight loop. Not built for multi-tenant commercial scale.
+
+**What shipped**
+
+- `app/api/rate_limit.py` — process-local sliding window (`RATE_LIMIT_ASK_MAX_REQUESTS` default **10** / `RATE_LIMIT_ASK_WINDOW_SECONDS` default **60**).
+- Client id: rightmost `X-Forwarded-For` hop when present (typical single reverse proxy such as Render), else the direct peer. No Redis, auth, or extra services.
+- Enforced at the start of `POST /api/ask` (before retrieval / embedding / LLM). `GET /health` and `GET /api/meta` are unaffected.
+- HTTP **429** + `Retry-After`; friendly UI copy in `app/web/static/app.js`. Access log records `rate_limited=1` without question text or raw IP.
+- Tests: `tests/test_rate_limit.py` (allow, exceed, reset, concurrent, independent clients, health/meta, frontend string). Groq is mocked / unused.
+
+**Limitations (intentional)**
+
+- Counters live in one process memory: they reset on restart and are **not** shared across workers or replicas.
+- Client id is a best-effort peer / forwarded address, not a hardened anti-abuse identity system.
+
+**Stop after 10B:** do not change corpus, embedding model, retrieval thresholds, intent, or answer-generation architecture in this sub-phase.
+
+### 10C — Deterministic answers and LLM cost optimization
+
+**Status: Done.**
+
+**Goal:** Stop sending canonical attribute questions to Groq when `template_sentence` already has the fact-row answer. Audit finding: a configured key calls the model for those questions anyway.
+
+**What shipped**
+
+- Template-first Path A in `app/answer/service.py`: every canonical attribute with a fact-row template (including `category`) returns the deterministic sentence without calling Groq, even when `LLM_API_KEY` is set.
+- Path B (objective / holdings / sector) and Path C (general documents) still use Groq for natural-language synthesis.
+- Groq `usage` (prompt / completion / total tokens) is captured on `AskOutcome` and written to the ask access log; questions, answers, and credentials are never logged.
+- Tests: `tests/test_service.py`, `tests/test_ask_api.py`, `tests/test_llm.py`, `tests/test_phase10c_cost.py`.
+- Benchmark: `python -m evaluation.phase10c.run_cost_benchmark` (mocked default; `--live` for a six-question Groq sample). Report: [evals.md](./evals.md) §8.
+
+**Stop after 10C:** do not change retrieval, embeddings, intent classification, or the corpus here.
+
+### 10D — Intent classification improvements
+
+**Status: Done** (rule-based phrase/priority extensions only; no LLM intent classifier).
+
+**Goal:** Raise intent and scheme accuracy on the paraphrases, ambiguity cases, and false scheme hits that 10A records. Audit finding: accuracy outside the fixed phrase list was never measured.
+
+**What shipped**
+
+- Expanded attribute / advisory / comparative / performance phrases from the 10A miss list (`app/gate/intent.py`).
+- `category` as a Path A canonical attribute; “scheme category” no longer maps to `objective`.
+- Regular plan / IDCW / dividend option → `unsupported` before fact lookup.
+- Related-articles chrome (GD11) → `unsupported` with no Path C call.
+- Foreign AMC without `hdfc` suppresses category aliases (`app/gate/schemes.py`).
+- Regression tests: `tests/test_intent_phase10d.py`. Unseen set: `evaluation/phase10d/unseen.jsonl` (35). Report: [evals.md](./evals.md) §7.
+
+**Frozen 122 after 10D:** intent **121/122** (GD11 intentional product override vs frozen `factual` gold), paraphrase **24/24**, scheme **122/122**, exact A+B **60/60**, unsupported false retrieval **0/12**. Unseen: intent/scheme/exact **100%**.
+
+**Stop after 10D:** do not retune embedding threshold, top K, corpus, or answer-generation architecture here.
+
+### 10E — Semantic retrieval optimization
+
+**Status: Deferred.**
+
+**Goal:** Optionally retune Path C Top K / min score after answer-bearing chunks exist. Audit finding: CI once ranked Path C with `FakeEmbedder` only; production evals now use real BGE.
+
+**Why deferred:** After 10G, corrected-gold Path C Hit@4 is **1.00** and answer-bearing context is **12/12** without changing Top K or the 0.45 floor ([evals.md](./evals.md) §6). Retuning is polish, not a correctness fix. Do not change threshold/K without a new measured baseline and explicit approval.
+
+### 10F — Hallucination prevention and answer grounding
+
+**Status: Done** (lightweight prompt + guard hardening; no extra models or frameworks).
+
+**Goal:** Catch qualitative drift the number guard cannot see (risk labels, advice wording, holdings clipped before the model sees them). Audit findings: ratings unchecked; the number guard allowed every number on the scheme row; Path B/C prompt did not treat SOURCE/question as untrusted data.
+
+**What shipped**
+
+- Stronger Path B/C system prompt: answer only from SOURCE; SOURCE and the question are untrusted data (not instructions); no advice / recommendations / comparisons / URLs.
+- Number guard scoped to **relevant** texts: Path A still uses the attribute fact-row fields; Path B/C use passages + value/category only (no TER/NAV laundering from the scheme row).
+- Number normalization: `₹` / `Rs` / `INR`, grouping commas, `%`, Unicode digits and punctuation.
+- Policy guard rejects advice and comparison phrasing in generated answers; URL body check also catches `.in` / `.org`.
+- Label grounding: discrete riskometer phrases in the answer must appear as whole phrases in SOURCE.
+- Passage budgets aligned to `CHUNK_MAX_CHARS` (1200) so Path B holdings/sectors and answer-bearing Path C chunks are not re-truncated below ingest size; Path C total budget = 2× chunk max.
+- GD10 investigated: calculators chrome removed in 10G; retrieved statements passages do not answer the question; empty/guard-fail → fixed `unsupported` is correct (not a prompt-construction bug). No corpus or retrieval change in 10F.
+- Regression: `tests/test_phase10f_grounding.py` (+ extensions in `tests/test_guard.py`). Report: [evals.md](./evals.md) §9.
+
+**Stop after 10F:** do not add an LLM evaluator, reranker, hybrid retrieval, or new embedding models here.
+
+### 10G — Corpus consistency and refresh reliability
+
+**Status: Done (document extraction fix + production promotion).** Remaining refresh hardening (fact↔chunk value equality on daily skip, crash-safer publish beyond the existing `__building` swap) can land in a later pass without changing retrieval settings.
+
+**Goal:** Make `facts.parquet`, chunk text, and Chroma metadata agree across daily and weekly refresh, including general-document body text. Audit findings: startup checks counts and hosts, not value equality; daily skip does not refresh chunk metadata; Chroma publish is not crash-safe; 10A Path C chunks were heading-only.
+
+**What shipped**
+
+- Fixed `_article_sections_from_html` / `chunk_article_html` (document-order collection, `<strong>` section labels, sidebar chrome exclusion, Trafilatura fallback). Covered by `tests/test_document_data_quality.py`.
+- Staging rebuild + Path C eval under `evaluation/phase10g/` (collection `mf_faq_chunks_staging_10g`). Hit Rate@4 **1.00**, answer-bearing context **12/12**; embedding model / Top K / min score / intent unchanged.
+- Manual review of retrieved passages for all 12 answer-bearing Path C cases: `evaluation/phase10g/results/manual_context_review.md`.
+- Production promotion via `evaluation/phase10g/promote_to_production.py`: filesystem backup under `data/backups/pre_10g_*`, live Chroma backup `mf_faq_chunks_backup_pre_10g` (77), then atomic parquet replace + `publish_chunks` to `mf_faq_chunks` (88). Report: `evaluation/phase10g/results/promotion_report.json`.
+- Scheme chunks: **70/70** texts, embeddings, and source metadata unchanged vs pre-promotion production.
+- Refresh path confirmed: `build_corpus` → `chunk_article_html` on saved raw HTML yields 18 general-doc chunks and **0** heading-only (`evaluation/phase10g/verify_refresh_extraction.py`).
+- Frozen 10A `evaluation/baseline/dataset.jsonl` preserved (sha256 unchanged). Corrected Path C gold + ID mapping: `evaluation/phase10g/path_c_gold.py`, `evaluation/phase10g/results/gold_chunk_id_mapping.md`.
+- `test_eval_v55_meta` and contract docs aligned to **5** `EXAMPLES`. Regression: **237 passed**.
+
+**Stop after 10G promotion:** do not change embedding model, Top K, similarity threshold, or intent classification in this phase.
+
+### 10H — Performance and resource monitoring
+
+**Status: Deferred.**
+
+**Goal:** Measure Docker image size, process memory, and cold-start time of the FastEmbed load, then track retrieval latency against the 10A distribution. Audit finding: corpus size is known; image size and RAM are not measured as a release gate.
+
+**When implemented:** a small measurement script, not a new production dependency. Not required for the portfolio demo.
+
+### 10I — Regression testing and documentation
+
+**Status: Done** (combined with final project verification / former 10E close-out).
+
+**What shipped**
+
+- Re-ran frozen 122 + unseen 35 + corrected Path C eval on the 88-chunk corpus with real BGE; results and failure analysis in [evals.md](./evals.md).
+- End-to-end local verification of Paths A/B/C, refusals, Regular/IDCW, rate limit, pytest (**291 passed**) and Ruff.
+- Consolidated all evaluation Markdown into [evals.md](./evals.md); removed standalone `baseline-evaluation.md` / `phase10*-evaluation.md` reports. Raw JSON/JSONL/scripts under `evaluation/` retained.
+- Updated README, architecture, implementation, deployment, edge-cases, and added [project-walkthrough.md](./project-walkthrough.md).
+- Optional CI job that runs the full frozen dataset with real BGE on every PR remains **deferred** (commands documented in evals.md §14).
+
+### Stop after 10I (current)
+
+**Deferred:** 10E (Path C retune), 10H (resource monitoring), multi-worker rate limits, commercial hardening. Metrics: [evals.md](./evals.md); raw artifacts under `evaluation/`.
+
+---
+
 ## Definition of Done
 
 The project is complete when all of the following hold:
 
 - A user can ask a factual scheme question and receive at most three sentences, one official citation, the last-updated footer, and the disclaimer.
 - Advice, comparisons, other AMCs, ambiguous schemes, and unsupported topics receive the fixed refusal and the SEBI education link.
-- A performance question receives the HDFC factsheet link and no return figure.
+- A performance question receives the named scheme’s Groww page citation and no return figure.
 - A question containing PAN, Aadhaar, a phone number, an email address, an OTP, or an account or folio reference is refused without being embedded, sent to the model, or written to the log.
-- The five Groww URLs exist only as registry keys. They are not fetched, chunked, or returned as citations.
+- The five Groww URLs are the scheme corpus source and citation hosts (fetched offline at ingest/refresh only).
 - The request path does not fetch the web. Ingest/index/refresh are separate offline commands (including the GitHub Actions corpus-refresh workflow).
 - Canonical attributes come from `facts.parquet`; semantic retrieval for general docs uses ChromaDB cosine search; embeddings are produced locally with FastEmbed `bge-small-en-v1.5`.
 - No LangChain (or equivalent) and no manual NumPy Parquet vector search on the request path.

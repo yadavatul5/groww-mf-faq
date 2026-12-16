@@ -145,6 +145,51 @@ def test_number_guard_rejects_other_scheme_figure():
     assert result.reason == "number_not_in_source"
 
 
+def test_number_guard_path_b_ignores_unrelated_fact_row_numbers():
+    fact = _fact(expense_ratio="0.73%")
+    passage = "Top holdings — ICICI Bank Ltd: 10.36%; HDFC Bank Ltd: 8.09%."
+    leaked = number_guard(
+        "Expense ratio is 0.73%.",
+        fact=fact,
+        attribute=None,
+        passages=[passage],
+    )
+    assert not leaked.ok
+    assert number_guard(
+        "ICICI Bank Ltd is 10.36%.",
+        fact=fact,
+        attribute=None,
+        passages=[passage],
+    ).ok
+
+
+def test_extract_numbers_currency_commas_and_unicode():
+    assert extract_numbers("₹1,09,847.79") == [109847.79]
+    assert extract_numbers("１００％") == [100.0]
+    assert extract_numbers("Rs. 1,000") == [1000.0]
+
+
+def test_guard_sentences_rejects_advice_and_unauthorized_url():
+    source = _fact().source_url
+    advice = guard_sentences(
+        ["You should invest in this fund today."],
+        citation_url=source,
+        expected_source_url=source,
+        passages=["The Scheme invests predominantly in mid-cap stocks."],
+    )
+    assert not advice.ok
+    assert advice.reason == "advice_language"
+
+    url = guard_sentences(
+        ["More detail at https://phishing.example/nav."],
+        citation_url=source,
+        expected_source_url=source,
+        passages=["NAV is published on the scheme page."],
+    )
+    assert not url.ok
+    assert url.reason == "url_in_body"
+
+
 def test_guard_sentences_happy_path():
     fact = _fact()
     source = fact.source_url
@@ -199,6 +244,12 @@ def test_template_sentence_nav():
     assert "14-Dec-2026" in text
 
 
+def test_template_sentence_category():
+    text = template_sentence(_fact(), "category")
+    assert "scheme category" in text
+    assert "mid cap" in text.lower()
+
+
 def test_all_canonical_attributes_have_labels():
     expected = {
         "expense_ratio",
@@ -212,5 +263,6 @@ def test_all_canonical_attributes_have_labels():
         "aum",
         "fund_managers",
         "inception_date",
+        "category",
     }
     assert set(ATTRIBUTE_LABELS) == expected

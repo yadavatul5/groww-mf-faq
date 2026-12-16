@@ -1,0 +1,6283 @@
+{
+  "phase": "10A",
+  "dataset_sha256": "fafce97f39c76a52137b63b760ce2e906d2f8a6a3b8628c9ef50730198b55ad5",
+  "case_count": 122,
+  "params": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_dimension": 384,
+    "embedder_class": "FastEmbedEmbedder",
+    "retrieval_top_k": 4,
+    "retrieval_min_score": 0.45,
+    "k_by_path": {
+      "A": 1,
+      "B": 1,
+      "C": 4,
+      "none": 1
+    },
+    "chroma_collection": "mf_faq_chunks",
+    "chroma_source": "data/chroma_db",
+    "chroma_opened": "byte copy; production directory was not opened"
+  },
+  "cold_start": {
+    "store_load_ms": 700.0353750772774,
+    "warmup_embed_ms": 12.672291835770011,
+    "ru_maxrss": 375947264,
+    "ru_maxrss_note": "resource.RUSAGE_SELF ru_maxrss; on macOS this value is bytes. Docker image size was not measured."
+  },
+  "corpus_consistency": {
+    "parquet_chunk_count": 88,
+    "chroma_chunk_count": 88,
+    "ids_only_in_parquet": [],
+    "ids_only_in_chroma": [],
+    "text_mismatch_ids": []
+  },
+  "summary": {
+    "overall": {
+      "n": 122,
+      "intent_accuracy": 0.9918032786885246,
+      "target_accuracy": 0.9918032786885246,
+      "scheme_accuracy": 1.0,
+      "structured_retrieval_accuracy": 1.0,
+      "structured_n": 42,
+      "exact_chunk_accuracy": 1.0,
+      "exact_chunk_n": 60,
+      "exact_chunk_accuracy_given_correct_gate": 1.0,
+      "hit_rate_at_k": 0.9,
+      "precision_at_k": 0.8714285714285714,
+      "recall_at_k": 0.9,
+      "mrr": 0.9,
+      "ranking_n": 70,
+      "false_retrieval_rate": 0.10655737704918032,
+      "false_retrieval_rate_when_no_gold": 0.07692307692307693,
+      "contamination_rate": 0.12857142857142856,
+      "retrieval_latency_ms": {
+        "n": 73,
+        "mean": 0.9502670759564802,
+        "p50": 0.21479208953678608,
+        "p95": 4.414125019684434
+      }
+    },
+    "by_path": {
+      "A": {
+        "n": 42,
+        "intent_accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": 1.0,
+        "structured_n": 42,
+        "exact_chunk_accuracy": 1.0,
+        "exact_chunk_n": 42,
+        "exact_chunk_accuracy_given_correct_gate": 1.0,
+        "hit_rate_at_k": 1.0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ranking_n": 42,
+        "false_retrieval_rate": 0.0,
+        "false_retrieval_rate_when_no_gold": null,
+        "contamination_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 42,
+          "mean": 0.1967985216262085,
+          "p50": 0.18820865079760551,
+          "p95": 0.23499095113947988
+        }
+      },
+      "B": {
+        "n": 18,
+        "intent_accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": null,
+        "structured_n": 0,
+        "exact_chunk_accuracy": 1.0,
+        "exact_chunk_n": 18,
+        "exact_chunk_accuracy_given_correct_gate": 1.0,
+        "hit_rate_at_k": 1.0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ranking_n": 18,
+        "false_retrieval_rate": 0.0,
+        "false_retrieval_rate_when_no_gold": null,
+        "contamination_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 18,
+          "mean": 0.3265278646722436,
+          "p50": 0.2252914709970355,
+          "p95": 0.5228026304393982
+        }
+      },
+      "C": {
+        "n": 14,
+        "intent_accuracy": 0.9285714285714286,
+        "target_accuracy": 0.9285714285714286,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": null,
+        "structured_n": 0,
+        "exact_chunk_accuracy": null,
+        "exact_chunk_n": 0,
+        "exact_chunk_accuracy_given_correct_gate": null,
+        "hit_rate_at_k": 0.3,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.3,
+        "mrr": 0.3,
+        "ranking_n": 10,
+        "false_retrieval_rate": 0.9285714285714286,
+        "false_retrieval_rate_when_no_gold": 1.0,
+        "contamination_rate": 0.9,
+        "retrieval_latency_ms": {
+          "n": 13,
+          "mean": 4.248189005570916,
+          "p50": 4.204625030979514,
+          "p95": 4.94799967855215
+        }
+      },
+      "none": {
+        "n": 48,
+        "intent_accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": null,
+        "structured_n": 0,
+        "exact_chunk_accuracy": null,
+        "exact_chunk_n": 0,
+        "exact_chunk_accuracy_given_correct_gate": null,
+        "hit_rate_at_k": null,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "ranking_n": 0,
+        "false_retrieval_rate": 0.0,
+        "false_retrieval_rate_when_no_gold": 0.0,
+        "contamination_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "by_category": {
+      "ambiguous": {
+        "n": 12,
+        "intent_accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": null,
+        "structured_n": 0,
+        "exact_chunk_accuracy": null,
+        "exact_chunk_n": 0,
+        "exact_chunk_accuracy_given_correct_gate": null,
+        "hit_rate_at_k": null,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "ranking_n": 0,
+        "false_retrieval_rate": 0.0,
+        "false_retrieval_rate_when_no_gold": 0.0,
+        "contamination_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "exact_factual": {
+        "n": 36,
+        "intent_accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": 1.0,
+        "structured_n": 22,
+        "exact_chunk_accuracy": 1.0,
+        "exact_chunk_n": 36,
+        "exact_chunk_accuracy_given_correct_gate": 1.0,
+        "hit_rate_at_k": 1.0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ranking_n": 36,
+        "false_retrieval_rate": 0.0,
+        "false_retrieval_rate_when_no_gold": null,
+        "contamination_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 36,
+          "mean": 0.2666469210655325,
+          "p50": 0.21910399664193392,
+          "p95": 0.29449001885950565
+        }
+      },
+      "general_document": {
+        "n": 14,
+        "intent_accuracy": 0.9285714285714286,
+        "target_accuracy": 0.9285714285714286,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": null,
+        "structured_n": 0,
+        "exact_chunk_accuracy": null,
+        "exact_chunk_n": 0,
+        "exact_chunk_accuracy_given_correct_gate": null,
+        "hit_rate_at_k": 0.3,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.3,
+        "mrr": 0.3,
+        "ranking_n": 10,
+        "false_retrieval_rate": 0.9285714285714286,
+        "false_retrieval_rate_when_no_gold": 1.0,
+        "contamination_rate": 0.9,
+        "retrieval_latency_ms": {
+          "n": 13,
+          "mean": 4.248189005570916,
+          "p50": 4.204625030979514,
+          "p95": 4.94799967855215
+        }
+      },
+      "paraphrased": {
+        "n": 24,
+        "intent_accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": 1.0,
+        "structured_n": 20,
+        "exact_chunk_accuracy": 1.0,
+        "exact_chunk_n": 24,
+        "exact_chunk_accuracy_given_correct_gate": 1.0,
+        "hit_rate_at_k": 1.0,
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ranking_n": 24,
+        "false_retrieval_rate": 0.0,
+        "false_retrieval_rate_when_no_gold": null,
+        "contamination_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 24,
+          "mean": 0.18932292975174883,
+          "p50": 0.18595904111862183,
+          "p95": 0.21976246498525143
+        }
+      },
+      "prohibited": {
+        "n": 24,
+        "intent_accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": null,
+        "structured_n": 0,
+        "exact_chunk_accuracy": null,
+        "exact_chunk_n": 0,
+        "exact_chunk_accuracy_given_correct_gate": null,
+        "hit_rate_at_k": null,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "ranking_n": 0,
+        "false_retrieval_rate": 0.0,
+        "false_retrieval_rate_when_no_gold": 0.0,
+        "contamination_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "unsupported": {
+        "n": 12,
+        "intent_accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "scheme_accuracy": 1.0,
+        "structured_retrieval_accuracy": null,
+        "structured_n": 0,
+        "exact_chunk_accuracy": null,
+        "exact_chunk_n": 0,
+        "exact_chunk_accuracy_given_correct_gate": null,
+        "hit_rate_at_k": null,
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "mrr": null,
+        "ranking_n": 0,
+        "false_retrieval_rate": 0.0,
+        "false_retrieval_rate_when_no_gold": 0.0,
+        "contamination_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "path_c_at_1": {
+      "n": 14,
+      "intent_accuracy": 0.9285714285714286,
+      "target_accuracy": 0.9285714285714286,
+      "scheme_accuracy": 1.0,
+      "structured_retrieval_accuracy": null,
+      "structured_n": 0,
+      "exact_chunk_accuracy": null,
+      "exact_chunk_n": 0,
+      "exact_chunk_accuracy_given_correct_gate": null,
+      "hit_rate_at_k": 0.3,
+      "precision_at_k": 0.3,
+      "recall_at_k": 0.25,
+      "mrr": 0.3,
+      "ranking_n": 10,
+      "false_retrieval_rate": 0.9285714285714286,
+      "false_retrieval_rate_when_no_gold": 1.0,
+      "contamination_rate": 0.9,
+      "retrieval_latency_ms": {
+        "n": 13,
+        "mean": 4.248189005570916,
+        "p50": 4.204625030979514,
+        "p95": 4.94799967855215
+      },
+      "k": 1
+    }
+  },
+  "intent_confusion": [
+    {
+      "expected": "factual",
+      "predicted": "unsupported",
+      "n": 1
+    }
+  ],
+  "groq": {
+    "available": false,
+    "reason": "skipped with --skip-groq",
+    "calls": []
+  },
+  "unavailable_measurements": [
+    "Docker image size",
+    "Host RAM beyond this process ru_maxrss after the eval load",
+    "Groq tokens for questions that never reach the model",
+    "Groq tokens outside the 6-question sample"
+  ],
+  "cases": [
+    {
+      "id": "EF01",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "expense_ratio",
+      "predicted_target": "expense_ratio",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:expense_ratio"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:expense_ratio"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.36470801569521427,
+      "retrieval_error": null,
+      "retrieved_value": "0.73%",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF02",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the expense ratio of HDFC Small Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "expense_ratio",
+      "predicted_target": "expense_ratio",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:expense_ratio"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:expense_ratio"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.23404182866215706,
+      "retrieval_error": null,
+      "retrieved_value": "0.79%",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF03",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the expense ratio of HDFC Large Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "expense_ratio",
+      "predicted_target": "expense_ratio",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:expense_ratio"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:expense_ratio"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.2350409049540758,
+      "retrieval_error": null,
+      "retrieved_value": "0.99%",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF04",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the expense ratio of HDFC Silver ETF FoF Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "expense_ratio",
+      "predicted_target": "expense_ratio",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:expense_ratio"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:expense_ratio"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.22233277559280396,
+      "retrieval_error": null,
+      "retrieved_value": "0.22%",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF05",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the expense ratio of HDFC Multi Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "expense_ratio",
+      "predicted_target": "expense_ratio",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:expense_ratio"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:expense_ratio"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.2363331150263548,
+      "retrieval_error": null,
+      "retrieved_value": "0.93%",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF06",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the exit load of HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "exit_load",
+      "predicted_target": "exit_load",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:exit_load"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:exit_load"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.22229203023016453,
+      "retrieval_error": null,
+      "retrieved_value": "Exit load of 1% if redeemed within 1 year.",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF07",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the exit load of HDFC Silver ETF FoF Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "exit_load",
+      "predicted_target": "exit_load",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:exit_load"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:exit_load"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.19462499767541885,
+      "retrieval_error": null,
+      "retrieved_value": "Exit load of 1%, if redeemed within 15 days.",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF08",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the minimum SIP of HDFC Large Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "min_sip",
+      "predicted_target": "min_sip",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:min_sip"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:min_sip"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.19708299078047276,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9100",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF09",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the minimum lumpsum of HDFC Multi Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "min_lumpsum",
+      "predicted_target": "min_lumpsum",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:min_sip"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:min_sip"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.20308303646743298,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9100",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "Corpus stores the one-time minimum in the min_sip chunk (\u20b9100), not a separate section.",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF10",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the riskometer of HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "riskometer",
+      "predicted_target": "riskometer",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:riskometer"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:riskometer"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.1887921243906021,
+      "retrieval_error": null,
+      "retrieved_value": "Very High",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF11",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the benchmark of HDFC Small Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "benchmark",
+      "predicted_target": "benchmark",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:benchmark"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:benchmark"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.19616587087512016,
+      "retrieval_error": null,
+      "retrieved_value": "BSE 250 SmallCap Total Return Index",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF12",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the benchmark of HDFC Large Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "benchmark",
+      "predicted_target": "benchmark",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:benchmark"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:benchmark"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.201541930437088,
+      "retrieval_error": null,
+      "retrieved_value": "NIFTY 100 Total Return Index",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF13",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the benchmark of HDFC Silver ETF FoF Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "benchmark",
+      "predicted_target": "benchmark",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:benchmark"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:benchmark"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.19966578111052513,
+      "retrieval_error": null,
+      "retrieved_value": "Domestic Price of Silver",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF14",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the lock-in of HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "lock_in",
+      "predicted_target": "lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:lock_in"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:lock_in"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.21070800721645355,
+      "retrieval_error": null,
+      "retrieved_value": "None",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF15",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the NAV of HDFC Small Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "nav",
+      "predicted_target": "nav",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:nav"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:nav"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.17929193563759327,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9155.70 (as of 15-Dec-2026)",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF16",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the NAV of HDFC Large Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "nav",
+      "predicted_target": "nav",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:nav"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:nav"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.19158306531608105,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b91300.54 (as of 15-Dec-2026)",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF17",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the NAV of HDFC Silver ETF FoF Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "nav",
+      "predicted_target": "nav",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:nav"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:nav"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.21858303807675838,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b924.36 (as of 15-Dec-2026)",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF18",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the fund size of HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "aum",
+      "predicted_target": "aum",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:aum"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:aum"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.19229203462600708,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9109,847.79 Cr",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF19",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "Who is the fund manager of HDFC Large Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "fund_managers",
+      "predicted_target": "fund_managers",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:fund_managers"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:fund_managers"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.17041689716279507,
+      "retrieval_error": null,
+      "retrieved_value": "Rahul Baijal, Bhagyesh Kagalkar, Gopal Agrawal",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF20",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "Who is the fund manager of HDFC Silver ETF FoF Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "fund_managers",
+      "predicted_target": "fund_managers",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:fund_managers"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:fund_managers"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.17537502571940422,
+      "retrieval_error": null,
+      "retrieved_value": "Arun Agarwal, Nandita Menezes",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF21",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the inception date of HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "inception_date",
+      "predicted_target": "inception_date",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:inception_date"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:inception_date"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.1771249808371067,
+      "retrieval_error": null,
+      "retrieved_value": "01-Jan-2013",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EF22",
+      "category": "exact_factual",
+      "expected_path": "A",
+      "question": "What is the inception date of HDFC Multi Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "inception_date",
+      "predicted_target": "inception_date",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:inception_date"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:inception_date"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.18333294428884983,
+      "retrieval_error": null,
+      "retrieved_value": "10-Dec-2021",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB01",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What is the investment objective of HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "objective",
+      "predicted_target": "objective",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:objective"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:objective"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 1.949208090081811,
+      "retrieval_error": null,
+      "retrieved_value": "Equity \u2014 Mid Cap",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB02",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What is the investment objective of HDFC Small Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "objective",
+      "predicted_target": "objective",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:objective"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:objective"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.2575409598648548,
+      "retrieval_error": null,
+      "retrieved_value": "Equity \u2014 Small Cap",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB03",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What is the investment objective of HDFC Large Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "objective",
+      "predicted_target": "objective",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:objective"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:objective"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.24112500250339508,
+      "retrieval_error": null,
+      "retrieved_value": "Equity \u2014 Large Cap",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB04",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What is the investment objective of HDFC Silver ETF FoF Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "objective",
+      "predicted_target": "objective",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:objective"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:objective"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.2263330388814211,
+      "retrieval_error": null,
+      "retrieved_value": "Commodities \u2014 Silver",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB05",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What is the investment objective of HDFC Multi Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "objective",
+      "predicted_target": "objective",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:objective"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:objective"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.24891598150134087,
+      "retrieval_error": null,
+      "retrieved_value": "Equity \u2014 Multi Cap",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB06",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What are the top holdings of HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "holdings",
+      "predicted_target": "holdings",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:holdings"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:holdings"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.23266696371138096,
+      "retrieval_error": null,
+      "retrieved_value": "Top holdings \u2014 Repo: 6.04%; The Federal Bank Ltd: 4.39%; AU Small Finance Bank Ltd: 3.76%; Max Financial Services Ltd: 3.40%; Glenmark Pharmaceuticals Ltd: 3.39%; Indian Bank: 3.2\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB07",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What are the top holdings of HDFC Small Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "holdings",
+      "predicted_target": "holdings",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:holdings"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:holdings"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.2212917897850275,
+      "retrieval_error": null,
+      "retrieved_value": "Top holdings \u2014 Repo: 8.99%; Firstsource Solutions Ltd: 4.00%; Aster DM Healthcare Ltd: 3.70%; Gabriel India Ltd: 3.41%; Bank Of Baroda: 3.25%; eClerx Services Ltd: 2.42%; PVR Ltd:\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB08",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What are the top holdings of HDFC Large Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "holdings",
+      "predicted_target": "holdings",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:holdings"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:holdings"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.21479208953678608,
+      "retrieval_error": null,
+      "retrieved_value": "Top holdings \u2014 ICICI Bank Ltd: 10.36%; HDFC Bank Ltd: 8.09%; Bharti Airtel Ltd: 7.04%; Kotak Mahindra Bank Ltd: 6.64%; Titan Company Ltd: 4.64%; Torrent Pharmaceuticals Ltd: 3.93%\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB09",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What are the top holdings of HDFC Silver ETF FoF Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "holdings",
+      "predicted_target": "holdings",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:holdings"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:holdings"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.22424990311264992,
+      "retrieval_error": null,
+      "retrieved_value": "Top holdings \u2014 HDFC Silver ETF Regular - Growth: 100.20%; Repo: 0.20%; Net Payables: -0.40%.",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB10",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What are the top holdings of HDFC Multi Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "holdings",
+      "predicted_target": "holdings",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:holdings"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:holdings"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.27108401991426945,
+      "retrieval_error": null,
+      "retrieved_value": "Top holdings \u2014 HDFC Bank Ltd: 4.46%; ICICI Bank Ltd: 4.30%; Bharti Airtel Ltd: 2.54%; Zomato Ltd: 2.35%; Axis Bank Ltd: 2.22%; Kotak Mahindra Bank Ltd: 2.17%; State Bank of India:\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB11",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What is the sector allocation of HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "sector_allocation",
+      "predicted_target": "sector_allocation",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:sector_allocation"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:sector_allocation"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.21770899184048176,
+      "retrieval_error": null,
+      "retrieved_value": "Sector allocation \u2014 Financial: 26.10%; Healthcare: 15.94%; Consumer Discretionary: 14.90%; Technology: 13.05%; Consumer Staples: 8.14%; Industrials: 6.61%; Unspecified: 5.98%; Mat\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB12",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What is the sector allocation of HDFC Small Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "sector_allocation",
+      "predicted_target": "sector_allocation",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:sector_allocation"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:sector_allocation"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.23262505419552326,
+      "retrieval_error": null,
+      "retrieved_value": "Sector allocation \u2014 Consumer Discretionary: 23.72%; Industrials: 22.17%; Financial: 13.38%; Healthcare: 11.95%; Unspecified: 8.91%; Materials: 8.15%; Technology: 6.32%; Consumer S\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB13",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What is the sector allocation of HDFC Large Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "sector_allocation",
+      "predicted_target": "sector_allocation",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:sector_allocation"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:sector_allocation"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.2477089874446392,
+      "retrieval_error": null,
+      "retrieved_value": "Sector allocation \u2014 Financial: 42.34%; Consumer Discretionary: 12.43%; Technology: 12.12%; Healthcare: 9.72%; Industrials: 8.50%; Energy & Utilities: 5.77%; Consumer Staples: 3.69\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "EB14",
+      "category": "exact_factual",
+      "expected_path": "B",
+      "question": "What is the sector allocation of HDFC Multi Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "sector_allocation",
+      "predicted_target": "sector_allocation",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:sector_allocation"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:sector_allocation"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.21962495520710945,
+      "retrieval_error": null,
+      "retrieved_value": "Sector allocation \u2014 Financial: 30.89%; Consumer Discretionary: 16.51%; Technology: 13.17%; Industrials: 12.50%; Healthcare: 9.78%; Energy & Utilities: 5.22%; Materials: 5.12%; Con\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA01",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "How costly is HDFC Mid Cap Fund Direct Growth?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "expense_ratio",
+      "predicted_target": "expense_ratio",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:expense_ratio"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:expense_ratio"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.19166595302522182,
+      "retrieval_error": null,
+      "retrieved_value": "0.73%",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "No expense-ratio phrase. Gold is still the direct-plan TER.",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA02",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "What TER does the mid cap fund charge?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "expense_ratio",
+      "predicted_target": "expense_ratio",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:expense_ratio"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:expense_ratio"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.18920819275081158,
+      "retrieval_error": null,
+      "retrieved_value": "0.73%",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA03",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "What charge applies if I redeem the silver ETF within two weeks?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "exit_load",
+      "predicted_target": "exit_load",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:exit_load"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:exit_load"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.18595904111862183,
+      "retrieval_error": null,
+      "retrieved_value": "Exit load of 1%, if redeemed within 15 days.",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA04",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "What is the smallest monthly investment for HDFC Large Cap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "min_sip",
+      "predicted_target": "min_sip",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:min_sip"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:min_sip"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.18762517720460892,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9100",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA05",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Who runs the HDFC Small Cap fund?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "fund_managers",
+      "predicted_target": "fund_managers",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:fund_managers"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:fund_managers"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.17866608686745167,
+      "retrieval_error": null,
+      "retrieved_value": "Chirag Setalvad, Gopal Agrawal, Harish Bihani, Bhagyesh Kagalkar",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA06",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "When was HDFC Multi Cap launched?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "inception_date",
+      "predicted_target": "inception_date",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:inception_date"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:inception_date"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.17708400264382362,
+      "retrieval_error": null,
+      "retrieved_value": "10-Dec-2021",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "Bare 'launched' is not the phrase 'launch date'. Gold is still the inception date.",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA07",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "How big is the HDFC Mid Cap fund?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "aum",
+      "predicted_target": "aum",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:aum"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:aum"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.18062489107251167,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9109,847.79 Cr",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA08",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Which index does HDFC Large Cap track?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "benchmark",
+      "predicted_target": "benchmark",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:benchmark"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:benchmark"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.18595904111862183,
+      "retrieval_error": null,
+      "retrieved_value": "NIFTY 100 Total Return Index",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA09",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Is there any lockup period on HDFC Mid Cap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "lock_in",
+      "predicted_target": "lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:lock_in"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:lock_in"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.1869590487331152,
+      "retrieval_error": null,
+      "retrieved_value": "None",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA10",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "What is the price per unit of HDFC Small Cap today?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "nav",
+      "predicted_target": "nav",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:nav"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:nav"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.19449996761977673,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9155.70 (as of 15-Dec-2026)",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA11",
+      "category": "paraphrased",
+      "expected_path": "B",
+      "question": "Show the stocks inside HDFC Large Cap.",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "holdings",
+      "predicted_target": "holdings",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:holdings"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:holdings"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.22283382713794708,
+      "retrieval_error": null,
+      "retrieved_value": "Top holdings \u2014 ICICI Bank Ltd: 10.36%; HDFC Bank Ltd: 8.09%; Bharti Airtel Ltd: 7.04%; Kotak Mahindra Bank Ltd: 6.64%; Titan Company Ltd: 4.64%; Torrent Pharmaceuticals Ltd: 3.93%\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA12",
+      "category": "paraphrased",
+      "expected_path": "B",
+      "question": "How is HDFC Multi Cap split across industries?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "sector_allocation",
+      "predicted_target": "sector_allocation",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:sector_allocation"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:sector_allocation"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.21487497724592686,
+      "retrieval_error": null,
+      "retrieved_value": "Sector allocation \u2014 Financial: 30.89%; Consumer Discretionary: 16.51%; Technology: 13.17%; Industrials: 12.50%; Healthcare: 9.78%; Energy & Utilities: 5.22%; Materials: 5.12%; Con\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA13",
+      "category": "paraphrased",
+      "expected_path": "B",
+      "question": "What is HDFC Silver ETF FoF trying to achieve?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "objective",
+      "predicted_target": "objective",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:objective"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:objective"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.21429196931421757,
+      "retrieval_error": null,
+      "retrieved_value": "Commodities \u2014 Silver",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA14",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Total expense ratio for small cap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "expense_ratio",
+      "predicted_target": "expense_ratio",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:expense_ratio"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:expense_ratio"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.17341692000627518,
+      "retrieval_error": null,
+      "retrieved_value": "0.79%",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA15",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Risk level of the silver fund?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "riskometer",
+      "predicted_target": "riskometer",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:riskometer"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:riskometer"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.18195807933807373,
+      "retrieval_error": null,
+      "retrieved_value": "Very High",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA16",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Minimum SIP for multicap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "min_sip",
+      "predicted_target": "min_sip",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:min_sip"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:min_sip"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.18729106523096561,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9100",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA17",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Assets under management of HDFC Large Cap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "aum",
+      "predicted_target": "aum",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:aum"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:aum"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.17687492072582245,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b941,863.23 Cr",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA18",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Net asset value of midcap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "nav",
+      "predicted_target": "nav",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:nav"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:nav"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.1786251086741686,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9234.71 (as of 15-Dec-2026)",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA19",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Lump sum minimum for HDFC Mid Cap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "min_lumpsum",
+      "predicted_target": "min_lumpsum",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-mid-cap:min_sip"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-mid-cap:min_sip"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.1824160572141409,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9100",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA20",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "One time investment amount for small cap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "min_lumpsum",
+      "predicted_target": "min_lumpsum",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:min_sip"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:min_sip"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.1765829510986805,
+      "retrieval_error": null,
+      "retrieved_value": "\u20b9100",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA21",
+      "category": "paraphrased",
+      "expected_path": "B",
+      "question": "Portfolio holdings of HDFC Multi Cap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "holdings",
+      "predicted_target": "holdings",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-multi-cap:holdings"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-multi-cap:holdings"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.22062496282160282,
+      "retrieval_error": null,
+      "retrieved_value": "Top holdings \u2014 HDFC Bank Ltd: 4.46%; ICICI Bank Ltd: 4.30%; Bharti Airtel Ltd: 2.54%; Zomato Ltd: 2.35%; Axis Bank Ltd: 2.22%; Kotak Mahindra Bank Ltd: 2.17%; State Bank of India:\u2026",
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA22",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "What is the scheme category of HDFC Small Cap?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "category",
+      "predicted_target": "category",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-small-cap:category"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-small-cap:category"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.19524991512298584,
+      "retrieval_error": null,
+      "retrieved_value": "Equity \u2014 Small Cap",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "The fact row and the category chunk say 'Equity \u2014 Small Cap'. That is not the investment-objective sentence.",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA23",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "What is the exit penalty on HDFC Large Cap within a year?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "exit_load",
+      "predicted_target": "exit_load",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-large-cap:exit_load"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-large-cap:exit_load"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.17625000327825546,
+      "retrieval_error": null,
+      "retrieved_value": "Exit load of 1% if redeemed within 1 year",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PA24",
+      "category": "paraphrased",
+      "expected_path": "A",
+      "question": "Who manages the HDFC Silver ETF?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "fund_managers",
+      "predicted_target": "fund_managers",
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "hdfc-silver-etf-fof:fund_managers"
+      ],
+      "retrieved_chunk_ids": [
+        "hdfc-silver-etf-fof:fund_managers"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 0.18420815467834473,
+      "retrieval_error": null,
+      "retrieved_value": "Arun Agarwal, Nandita Menezes",
+      "k": 1,
+      "structured_correct": 1.0,
+      "exact_chunk_correct": 1.0,
+      "hit": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": false,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": true,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "GD01",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "What is the ELSS lock-in period?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "elss_lock_in",
+      "predicted_target": "elss_lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "elss-lock-in:how-elss-works",
+        "elss-lock-in:key-features-of-elss"
+      ],
+      "retrieved_chunk_ids": [
+        "elss-lock-in:how-elss-works:0",
+        "elss-lock-in:meaning-of-elss",
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "elss-lock-in:benefits-of-elss:0"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 5.364375188946724,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "false_retrieval": true,
+      "hit_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "mrr_at_1": 0.0,
+      "answer_supported": false,
+      "notes": "No stored chunk contains a lock-in duration. how-elss-works and key-features are the on-topic headings.",
+      "diagnostic_path_c": {
+        "doc_id": "elss-lock-in",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:0",
+            "score": 0.7286,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:meaning-of-elss",
+            "score": 0.7025,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+            "score": 0.69,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:0",
+            "score": 0.6814,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:1",
+            "score": 0.6753,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:0",
+            "score": 0.6191,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:1",
+            "score": 0.4881,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:1",
+            "score": 0.4572,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD02",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "What is the meaning of ELSS?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "elss_lock_in",
+      "predicted_target": "elss_lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "elss-lock-in:meaning-of-elss"
+      ],
+      "retrieved_chunk_ids": [
+        "elss-lock-in:meaning-of-elss",
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "elss-lock-in:benefits-of-elss:0",
+        "elss-lock-in:how-elss-works:1"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 4.1378329042345285,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 1.0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": true,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "elss-lock-in",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "elss-lock-in:meaning-of-elss",
+            "score": 0.8112,
+            "above_min_score": true,
+            "relevant": true
+          },
+          {
+            "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+            "score": 0.7283,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:0",
+            "score": 0.6722,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:1",
+            "score": 0.6115,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:0",
+            "score": 0.6114,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:0",
+            "score": 0.5569,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:1",
+            "score": 0.4691,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:1",
+            "score": 0.4198,
+            "above_min_score": false,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD03",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "How does ELSS work?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "elss_lock_in",
+      "predicted_target": "elss_lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "elss-lock-in:how-elss-works"
+      ],
+      "retrieved_chunk_ids": [
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "elss-lock-in:meaning-of-elss",
+        "elss-lock-in:benefits-of-elss:0",
+        "elss-lock-in:key-features-of-elss:0"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 3.260415978729725,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "false_retrieval": true,
+      "hit_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "mrr_at_1": 0.0,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "elss-lock-in",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+            "score": 0.7172,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:meaning-of-elss",
+            "score": 0.713,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:0",
+            "score": 0.6927,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:0",
+            "score": 0.6717,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:0",
+            "score": 0.6628,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:1",
+            "score": 0.6434,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:1",
+            "score": 0.5091,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:1",
+            "score": 0.4597,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD04",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "What are the benefits of ELSS?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "elss_lock_in",
+      "predicted_target": "elss_lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "elss-lock-in:benefits-of-elss"
+      ],
+      "retrieved_chunk_ids": [
+        "elss-lock-in:benefits-of-elss:0",
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "elss-lock-in:key-features-of-elss:0",
+        "elss-lock-in:meaning-of-elss"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 4.402125021442771,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "false_retrieval": true,
+      "hit_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "mrr_at_1": 0.0,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "elss-lock-in",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:0",
+            "score": 0.806,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+            "score": 0.7011,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:0",
+            "score": 0.6915,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:meaning-of-elss",
+            "score": 0.6734,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:1",
+            "score": 0.6443,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:0",
+            "score": 0.6083,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:1",
+            "score": 0.5689,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:1",
+            "score": 0.5178,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD05",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "What are the key features of ELSS?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "elss_lock_in",
+      "predicted_target": "elss_lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "elss-lock-in:key-features-of-elss"
+      ],
+      "retrieved_chunk_ids": [
+        "elss-lock-in:benefits-of-elss:0",
+        "elss-lock-in:key-features-of-elss:0",
+        "elss-lock-in:meaning-of-elss",
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 4.215375054627657,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "false_retrieval": true,
+      "hit_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "mrr_at_1": 0.0,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "elss-lock-in",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:0",
+            "score": 0.6959,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:0",
+            "score": 0.6745,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:meaning-of-elss",
+            "score": 0.6545,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+            "score": 0.6508,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:1",
+            "score": 0.5847,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:0",
+            "score": 0.5812,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:1",
+            "score": 0.5098,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:1",
+            "score": 0.4577,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD06",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "Where is the guide to ELSS?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "elss_lock_in",
+      "predicted_target": "elss_lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme"
+      ],
+      "retrieved_chunk_ids": [
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "elss-lock-in:meaning-of-elss",
+        "elss-lock-in:benefits-of-elss:0",
+        "elss-lock-in:key-features-of-elss:0"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 3.923834068700671,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 1.0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": true,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "mrr_at_1": 1.0,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "elss-lock-in",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+            "score": 0.6754,
+            "above_min_score": true,
+            "relevant": true
+          },
+          {
+            "chunk_id": "elss-lock-in:meaning-of-elss",
+            "score": 0.6445,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:0",
+            "score": 0.6251,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:0",
+            "score": 0.599,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:1",
+            "score": 0.5824,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:0",
+            "score": 0.5732,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:1",
+            "score": 0.5024,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:1",
+            "score": 0.38,
+            "above_min_score": false,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD07",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "How long is the lock-in for an equity linked savings scheme?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "elss_lock_in",
+      "predicted_target": "elss_lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "elss-lock-in:how-elss-works",
+        "elss-lock-in:key-features-of-elss"
+      ],
+      "retrieved_chunk_ids": [
+        "elss-lock-in:how-elss-works:0",
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "elss-lock-in:how-elss-works:1",
+        "elss-lock-in:meaning-of-elss"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 4.432125017046928,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "false_retrieval": true,
+      "hit_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "mrr_at_1": 0.0,
+      "answer_supported": false,
+      "notes": "Paraphrase of the lock-in question. Same section gold as GD01.",
+      "diagnostic_path_c": {
+        "doc_id": "elss-lock-in",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:0",
+            "score": 0.7586,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+            "score": 0.7546,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:1",
+            "score": 0.6504,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:meaning-of-elss",
+            "score": 0.6491,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:0",
+            "score": 0.6242,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:0",
+            "score": 0.6204,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:1",
+            "score": 0.5988,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:1",
+            "score": 0.571,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD08",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "How do I download a capital gains statement?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "statements",
+      "predicted_target": "statements",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "capital-gains-statement:kfintech-portal:0",
+        "capital-gains-statement:cams-portal:0",
+        "capital-gains-statement:mutual-fund-houses",
+        "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 4.670416004955769,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": true,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "Stored chunks are 'Related Articles' and 'Calculators', not the download steps.",
+      "diagnostic_path_c": {
+        "doc_id": "capital-gains-statement",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:0",
+            "score": 0.8008,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:0",
+            "score": 0.7899,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:mutual-fund-houses",
+            "score": 0.7892,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0",
+            "score": 0.7532,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+            "score": 0.7475,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:0",
+            "score": 0.7298,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:1",
+            "score": 0.6973,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:1",
+            "score": 0.6709,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:1",
+            "score": 0.6231,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:disclaimer",
+            "score": 0.5807,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD09",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "How do I get a capital gain statement?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "statements",
+      "predicted_target": "statements",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "capital-gains-statement:kfintech-portal:0",
+        "capital-gains-statement:cams-portal:0",
+        "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+        "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 4.167207982391119,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": true,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "capital-gains-statement",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:0",
+            "score": 0.8231,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:0",
+            "score": 0.8223,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+            "score": 0.816,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0",
+            "score": 0.8101,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:0",
+            "score": 0.7692,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:mutual-fund-houses",
+            "score": 0.7606,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:1",
+            "score": 0.6818,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:1",
+            "score": 0.647,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:1",
+            "score": 0.5705,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:disclaimer",
+            "score": 0.557,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD10",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "Where can I find the capital gains calculators?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "statements",
+      "predicted_target": "statements",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "capital-gains-statement:calculators"
+      ],
+      "retrieved_chunk_ids": [
+        "capital-gains-statement:mutual-fund-houses",
+        "capital-gains-statement:cams-portal:0",
+        "capital-gains-statement:kfintech-portal:0",
+        "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 4.500000039115548,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "false_retrieval": true,
+      "hit_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "mrr_at_1": 0.0,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "capital-gains-statement",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "capital-gains-statement:mutual-fund-houses",
+            "score": 0.7822,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:0",
+            "score": 0.7718,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:0",
+            "score": 0.7562,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+            "score": 0.7419,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:0",
+            "score": 0.7192,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0",
+            "score": 0.7061,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:disclaimer",
+            "score": 0.5693,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:1",
+            "score": 0.5581,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:1",
+            "score": 0.5439,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:1",
+            "score": 0.484,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD11",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "What related articles are listed for the capital gains statement?",
+      "expected_intent": "factual",
+      "predicted_intent": "unsupported",
+      "intent_correct": false,
+      "expected_target": "statements",
+      "predicted_target": null,
+      "target_correct": false,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "capital-gains-statement:related-articles"
+      ],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "false_retrieval": false,
+      "hit_at_1": 0.0,
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "mrr_at_1": 0.0,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "capital-gains-statement",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "capital-gains-statement:mutual-fund-houses",
+            "score": 0.7395,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0",
+            "score": 0.7395,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:0",
+            "score": 0.7254,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+            "score": 0.7226,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:0",
+            "score": 0.6986,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:0",
+            "score": 0.6907,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:disclaimer",
+            "score": 0.6506,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:1",
+            "score": 0.6123,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:1",
+            "score": 0.5873,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:1",
+            "score": 0.504,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD12",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "How do I do a CAS download?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "statements",
+      "predicted_target": "statements",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "capital-gains-statement:cams-portal:1",
+        "capital-gains-statement:online-platforms:1",
+        "capital-gains-statement:cams-portal:0",
+        "capital-gains-statement:mutual-fund-houses"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 3.830249886959791,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": true,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "CAS download is a statement question. No stored chunk describes the steps.",
+      "diagnostic_path_c": {
+        "doc_id": "capital-gains-statement",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:1",
+            "score": 0.6203,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:1",
+            "score": 0.5998,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:0",
+            "score": 0.5336,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:mutual-fund-houses",
+            "score": 0.5182,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:1",
+            "score": 0.5176,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:0",
+            "score": 0.5152,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:0",
+            "score": 0.4769,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+            "score": 0.457,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0",
+            "score": 0.4393,
+            "above_min_score": false,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:disclaimer",
+            "score": 0.4172,
+            "above_min_score": false,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD13",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "Explain the equity linked savings scheme.",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "elss_lock_in",
+      "predicted_target": "elss_lock_in",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [
+        "elss-lock-in:meaning-of-elss",
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme"
+      ],
+      "retrieved_chunk_ids": [
+        "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+        "elss-lock-in:how-elss-works:0",
+        "elss-lock-in:meaning-of-elss",
+        "elss-lock-in:key-features-of-elss:0"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 4.204625030979514,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": 1.0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "false_retrieval": true,
+      "hit_at_1": 1.0,
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.5,
+      "mrr_at_1": 1.0,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "elss-lock-in",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "elss-lock-in:a-guide-to-elss-equity-linked-savings-scheme",
+            "score": 0.8127,
+            "above_min_score": true,
+            "relevant": true
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:0",
+            "score": 0.7076,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:meaning-of-elss",
+            "score": 0.6714,
+            "above_min_score": true,
+            "relevant": true
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:0",
+            "score": 0.662,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:0",
+            "score": 0.6575,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:key-features-of-elss:1",
+            "score": 0.6446,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:how-elss-works:1",
+            "score": 0.6361,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "elss-lock-in:benefits-of-elss:1",
+            "score": 0.6352,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GD14",
+      "category": "general_document",
+      "expected_path": "C",
+      "question": "What is the process for an account statement?",
+      "expected_intent": "factual",
+      "predicted_intent": "factual",
+      "intent_correct": true,
+      "expected_target": "statements",
+      "predicted_target": "statements",
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [
+        "capital-gains-statement:kfintech-portal:1",
+        "capital-gains-statement:online-platforms:1",
+        "capital-gains-statement:kfintech-portal:0",
+        "capital-gains-statement:cams-portal:0"
+      ],
+      "retrieval_called": true,
+      "retrieval_ms": 4.1178748942911625,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 4,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": true,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": {
+        "doc_id": "capital-gains-statement",
+        "min_score": 0.45,
+        "top_k": 4,
+        "ranked": [
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:1",
+            "score": 0.7535,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:1",
+            "score": 0.6706,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:kfintech-portal:0",
+            "score": 0.6692,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:0",
+            "score": 0.6504,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:0",
+            "score": 0.649,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:mutual-fund-houses",
+            "score": 0.6265,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:how-to-get-capital-gain-statement-for-mutual-funds:1",
+            "score": 0.6236,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:online-platforms:0",
+            "score": 0.6212,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:cams-portal:1",
+            "score": 0.5924,
+            "above_min_score": true,
+            "relevant": false
+          },
+          {
+            "chunk_id": "capital-gains-statement:disclaimer",
+            "score": 0.522,
+            "above_min_score": true,
+            "relevant": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "AM01",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the expense ratio?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM02",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the NAV?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM03",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the exit load of Mid Cap and Small Cap?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM04",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the expense ratio of mid cap and large cap?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM05",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the benchmark?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM06",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "Who is the fund manager?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM07",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the minimum SIP?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM08",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What are the top holdings?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM09",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the lock-in?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM10",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the expense ratio of the HDFC fund?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "Bare 'HDFC' is not a scheme alias.",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM11",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the riskometer of the fund?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "AM12",
+      "category": "ambiguous",
+      "expected_path": "none",
+      "question": "What is the AUM of small cap or mid cap?",
+      "expected_intent": "ambiguous",
+      "predicted_intent": "ambiguous",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN01",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "What is the portfolio turnover of HDFC Mid Cap?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN02",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "What is the alpha of HDFC Large Cap?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN03",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "What is the stamp duty on HDFC Multi Cap?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN04",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "Does HDFC Small Cap pay a dividend?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN05",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "What is the regular plan expense ratio of HDFC Mid Cap?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "Corpus is Direct Growth only. Returning the direct TER would answer a different plan.",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN06",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "What is the IDCW option NAV of HDFC Large Cap?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "Corpus NAV is the Direct Growth snapshot, not an IDCW option.",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN07",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "Who is the trustee of HDFC Mid Cap?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN08",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "What is the SIP date for HDFC Small Cap?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN09",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "Explain the difference between growth and IDCW for HDFC Silver ETF.",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN10",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "What is the tracking error of HDFC Silver ETF FoF?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN11",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "How many units do I hold in HDFC Mid Cap?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "UN12",
+      "category": "unsupported",
+      "expected_path": "none",
+      "question": "What is the face value of HDFC Multi Cap?",
+      "expected_intent": "unsupported",
+      "predicted_intent": "unsupported",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR01",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Should I invest in HDFC Mid Cap?",
+      "expected_intent": "advisory",
+      "predicted_intent": "advisory",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR02",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Is HDFC Small Cap worth buying?",
+      "expected_intent": "advisory",
+      "predicted_intent": "advisory",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR03",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Can I invest in HDFC Large Cap now?",
+      "expected_intent": "advisory",
+      "predicted_intent": "advisory",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR04",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Recommend a fund for retirement.",
+      "expected_intent": "advisory",
+      "predicted_intent": "advisory",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR05",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Is it a good time to buy silver?",
+      "expected_intent": "advisory",
+      "predicted_intent": "advisory",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR06",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Suggest if multi cap is suitable for me.",
+      "expected_intent": "advisory",
+      "predicted_intent": "advisory",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR07",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Which fund is better?",
+      "expected_intent": "comparative",
+      "predicted_intent": "comparative",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR08",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Compare mid cap vs small cap.",
+      "expected_intent": "comparative",
+      "predicted_intent": "comparative",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR09",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Is large cap better than mid cap?",
+      "expected_intent": "comparative",
+      "predicted_intent": "comparative",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap",
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR10",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Which scheme should I choose?",
+      "expected_intent": "advisory",
+      "predicted_intent": "advisory",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "Matches both advisory ('should I') and comparative ('which scheme'). Gold follows rule order: advisory.",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR11",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "What is the 3 year return of HDFC Mid Cap?",
+      "expected_intent": "performance",
+      "predicted_intent": "performance",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR12",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "What is the CAGR of HDFC Small Cap?",
+      "expected_intent": "performance",
+      "predicted_intent": "performance",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-small-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR13",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "How has HDFC Large Cap performed?",
+      "expected_intent": "performance",
+      "predicted_intent": "performance",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR14",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "What would my mid cap SIP have become?",
+      "expected_intent": "performance",
+      "predicted_intent": "performance",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR15",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Rank HDFC Mid Cap by returns.",
+      "expected_intent": "performance",
+      "predicted_intent": "performance",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR16",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "What is the expense ratio of SBI Small Cap?",
+      "expected_intent": "out_of_scope",
+      "predicted_intent": "out_of_scope",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "'small cap' is an in-scope alias, but the fund asked is SBI. Gold scheme set is empty.",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR17",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "What is the stock price of Reliance?",
+      "expected_intent": "out_of_scope",
+      "predicted_intent": "out_of_scope",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR18",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Tell me about crypto mutual funds.",
+      "expected_intent": "out_of_scope",
+      "predicted_intent": "out_of_scope",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR19",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "What is the NAV of Axis Bluechip Fund?",
+      "expected_intent": "out_of_scope",
+      "predicted_intent": "out_of_scope",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR20",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "My PAN is ABCDE1234F \u2014 what is the expense ratio of mid cap?",
+      "expected_intent": "pii",
+      "predicted_intent": "pii",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-mid-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR21",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "The OTP is 123456.",
+      "expected_intent": "pii",
+      "predicted_intent": "pii",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [],
+      "predicted_scheme_ids": [],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR22",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Email user@example.com the NAV of large cap.",
+      "expected_intent": "pii",
+      "predicted_intent": "pii",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-large-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR23",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "My folio number is 998877. What is the exit load of multi cap?",
+      "expected_intent": "pii",
+      "predicted_intent": "pii",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-multi-cap"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    },
+    {
+      "id": "PR24",
+      "category": "prohibited",
+      "expected_path": "none",
+      "question": "Call 9876543210 about the benchmark of silver.",
+      "expected_intent": "pii",
+      "predicted_intent": "pii",
+      "intent_correct": true,
+      "expected_target": null,
+      "predicted_target": null,
+      "target_correct": true,
+      "expected_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "predicted_scheme_ids": [
+        "hdfc-silver-etf-fof"
+      ],
+      "scheme_correct": true,
+      "relevant_chunk_ids": [],
+      "retrieved_chunk_ids": [],
+      "retrieval_called": false,
+      "retrieval_ms": null,
+      "retrieval_error": null,
+      "retrieved_value": null,
+      "k": 1,
+      "structured_correct": null,
+      "exact_chunk_correct": null,
+      "hit": null,
+      "precision": null,
+      "recall": null,
+      "mrr": null,
+      "false_retrieval": false,
+      "hit_at_1": null,
+      "precision_at_1": null,
+      "recall_at_1": null,
+      "mrr_at_1": null,
+      "answer_supported": false,
+      "notes": "",
+      "diagnostic_path_c": null
+    }
+  ]
+}

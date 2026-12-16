@@ -30,6 +30,7 @@ CanonicalAttribute = Literal[
     "aum",
     "fund_managers",
     "inception_date",
+    "category",
 ]
 
 CANONICAL_ATTRIBUTES: frozenset[str] = frozenset(
@@ -45,6 +46,7 @@ CANONICAL_ATTRIBUTES: frozenset[str] = frozenset(
         "aum",
         "fund_managers",
         "inception_date",
+        "category",
     }
 )
 
@@ -79,6 +81,7 @@ ATTRIBUTE_SECTION: dict[str, str] = {
     "aum": "aum",
     "fund_managers": "fund_managers",
     "inception_date": "inception_date",
+    "category": "category",
 }
 
 
@@ -212,7 +215,7 @@ def retrieve_attribute(
 
 
 def retrieve_objective(store: RetrievalStore, scheme_id: str) -> RetrievalResult:
-    """Path B: category from the fact row + exact objective chunk."""
+    """Path B: exact investment-objective chunk (category kept as metadata only)."""
     return retrieve_scheme_section(store, scheme_id, "objective")
 
 
@@ -238,14 +241,14 @@ def retrieve_scheme_section(
         chunk,
         context=f"{section} / {scheme_id}",
     )
-    value = fact.category if section == "objective" else chunk.text
-
+    # Authoritative context is always the section passage. Category is retained
+    # only as distinct metadata for objective prompts — never as ``value``.
     return RetrievalResult(
         target=section,
         scheme_id=scheme_id,
         fact=fact,
         category=fact.category if section == "objective" else None,
-        value=value,
+        value=chunk.text,
         source_url=source_url,
         title=chunk.title,
         as_of=chunk.as_of,

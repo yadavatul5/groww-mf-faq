@@ -17,6 +17,25 @@ _SCHEME_ALIASES: dict[str, tuple[str, ...]] = {
     "hdfc-multi-cap": ("multi cap", "multicap"),
 }
 
+# Other AMCs: category aliases must not bind to HDFC schemes (e.g. "SBI Small Cap").
+_FOREIGN_AMC_PHRASES: tuple[str, ...] = (
+    "sbi",
+    "axis",
+    "icici",
+    "nippon",
+    "parag parikh",
+    "motilal",
+    "zerodha",
+    "uti",
+    "kotak",
+    "mirae",
+    "franklin",
+    "dsp",
+    "tata",
+    "aditya birla",
+    "birla sun",
+)
+
 _WORD_RE_CACHE: dict[str, re.Pattern[str]] = {}
 
 
@@ -46,10 +65,16 @@ def match_schemes(question: str, catalog: SourceCatalog) -> list[str]:
     """Return scheme ids whose aliases appear as whole phrases in the question.
 
     Two hits are returned as two ids; the intent gate turns that into ambiguous.
-    The bare word HDFC selects nothing.
+    The bare word HDFC selects nothing. A foreign AMC name without ``hdfc``
+    suppresses category aliases so "SBI Small Cap" does not become hdfc-small-cap.
     """
     normalized = normalize(question)
     if not normalized:
+        return []
+
+    has_hdfc = _has_phrase(normalized, "hdfc")
+    has_foreign = any(_has_phrase(normalized, amc) for amc in _FOREIGN_AMC_PHRASES)
+    if has_foreign and not has_hdfc:
         return []
 
     known_ids = {scheme.id for scheme in catalog.schemes}

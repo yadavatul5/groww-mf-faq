@@ -117,7 +117,7 @@ Do not collect, store, or process:
 
 - No investment advice or recommendations
 - No performance comparisons or return calculations
-- For performance-related queries, provide a link to the official factsheet only
+- For performance-related queries, cite the named scheme’s Groww page only (no return figures)
 
 ### Transparency
 
@@ -188,7 +188,7 @@ Intent check
 | Answer format | Maximum 3 sentences, exactly one citation, last-updated footer |
 | Out of scope | Investment advice, fund rankings, performance comparisons, return calculations |
 | Corpus freshness | Offline GitHub Actions refresh: weekday facts (NAV/attrs); holdings reindex on text change or weekly |
-| Performance queries | Link to the official factsheet only |
+| Performance queries | Cite the named scheme’s Groww page only (no return figures) |
 | Privacy | No PII collection, storage, or processing |
 | UI | Welcome message, three example questions, visible disclaimer |
 | Required disclaimer | `Facts-only. No investment advice.` |

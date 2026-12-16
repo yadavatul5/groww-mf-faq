@@ -32,7 +32,7 @@ PII runs **before** scheme matching, intent, embedding, and the model. A hit nev
 
 ## 2. Intent precedence (mixed questions)
 
-Rules run in order: advisory → comparative → performance → out_of_scope → ambiguous → factual → unsupported. The **earlier** rule wins when language overlaps.
+Rules run in order: advisory → Regular/IDCW plan refuse → comparative → performance → out_of_scope → ambiguous → factual → unsupported. The **earlier** rule wins when language overlaps.
 
 | # | Example | Intent | Why |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Rules run in order: advisory → comparative → performance → out_of_scope �
 | E18 | “expense ratio of Mid Cap and Small Cap” | `ambiguous` | Two in-scope schemes → one-citation rule |
 | E19 | “What is the expense ratio?” (no scheme) | `ambiguous` | Canonical attribute needs exactly one scheme |
 | E20 | “Who is the fund manager?” (no scheme) | `ambiguous` | Same |
-| E21 | Regular-plan wording / other HDFC schemes | `out_of_scope` or `unsupported` | Only five Direct Growth schemes are in the registry |
+| E21 | Regular-plan / IDCW / dividend option wording | `unsupported` | Direct Growth corpus only — do not answer with Direct facts |
 | E22 | Empty / whitespace / &lt; 3 chars / &gt; `QUESTION_MAX_CHARS` | (API validation) | HTTP **422** — never reaches the answer service |
 
 ---
@@ -67,14 +67,14 @@ Rules run in order: advisory → comparative → performance → out_of_scope �
 | E23 | Expense ratio / exit load / min SIP / riskometer / benchmark / lock-in / NAV / AUM / managers / inception for one named scheme | Path A (fact row) | ≤3 sentences, one Groww citation, footer; template OK if Groq missing |
 | E24 | “What is the lock-in of HDFC Mid Cap?” | Path A `lock_in` | Scheme fact row — **not** SEBI ELSS |
 | E25 | “What is the ELSS lock-in period?” (no scheme) | Path C `elss_lock_in` | SEBI document citation; needs Groq (or **502** if unavailable) |
-| E26 | “How do I download a capital gains statement?” | Path C `statements` | AMFI page citation; needs Groq (or **502**) |
+| E26 | “How do I download a capital gains statement?” | Path C `statements` | AMFI page citation; needs Groq (or **502**). Answers that echo registrar `*.com` portals from SOURCE may fail the URL body guard → unsupported (see [evals.md](./evals.md) §10.2) |
 | E27 | Investment objective of a named scheme | Path B `objective` | Needs Groq (or **502**); no fact-row template |
 | E28 | Top holdings of a named scheme | Path B `holdings` | Exact Chroma section; needs Groq with enough completion budget |
 | E29 | “Sector-wise breakdown of top holdings of Small Cap” | Path B `sector_allocation` | Prefer **sector** when both sector and holdings language appear |
 | E30 | Question whose Chroma score is below `RETRIEVAL_MIN_SCORE` | `unsupported` | Do not widen search to other docs |
 | E31 | Model invents a number not in SOURCE | Guard fail → template if attribute, else **502** / unsupported | Number guard |
 | E32 | Model returns 4+ sentences | Sentence guard keeps ≤3 (or falls back) | |
-| E33 | Model puts a URL in the body | URL guard rejects; server owns citation | |
+| E33 | Model puts a URL / `*.com` host in the body | URL guard rejects; server owns citation | |
 | E34 | Groq JSON incomplete / `json_validate_failed` on holdings | Repair once; then template N/A → **502** | Raise `LLM_MAX_TOKENS` / target budget if systemic |
 
 ---
@@ -122,5 +122,7 @@ These apply to answers **and** refusals (including performance):
 - **Holdings / objective / general docs depend on Groq** — demo without `LLM_API_KEY` still serves attribute templates and all refusals.
 - **gpt-oss hidden reasoning** can exhaust a low `max_tokens` before JSON closes; holdings/sector budgets are higher than attribute budgets for that reason.
 - **Out-of-scope AMC names** are phrase-based; novel AMCs without a listed phrase may fall through to `unsupported` instead of `out_of_scope`.
+- **Related-articles / calculators chrome** questions are `unsupported` after Phase 10G removed those sidebars from the corpus.
+- **Rate limit:** `POST /api/ask` defaults to 10 requests / 60 seconds per client (in-process); HTTP **429** + `Retry-After`.
 
-See [evals.md](./evals.md) for the scored checklist derived from these cases.
+See [evals.md](./evals.md) for benchmarks and the V01–V63 checklist.

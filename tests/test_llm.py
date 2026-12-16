@@ -83,6 +83,38 @@ def test_parse_model_content_rejects_bad_json():
         parse_model_content("not json at all")
 
 
+def test_statements_source_instructs_named_portals_without_urls():
+    from app.corpus.schema import ChunkRecord
+
+    chunk = ChunkRecord(
+        chunk_id="capital-gains-statement:how-to-download-it",
+        scheme_id=None,
+        doc_id="capital-gains-statement",
+        section="how-to-download-it",
+        source_url=(
+            "https://www.mutualfundssahihai.com/en/"
+            "how-get-capital-gain-statement-mutual-funds"
+        ),
+        title="AMFI statements",
+        text="Download via AMC portals, CAMS, or KFintech.",
+        as_of=date(2026, 11, 30),
+        embedding=[],
+    )
+    retrieval = RetrievalResult(
+        target="capital-gains-statement",
+        doc_id="capital-gains-statement",
+        source_url=chunk.source_url,
+        title=chunk.title,
+        as_of=chunk.as_of,
+        passages=[chunk],
+    )
+    source = build_source_payload(retrieval)
+    assert "CAMS" in source["answer_form"]
+    assert "KFintech" in source["answer_form"]
+    assert "without URLs" in source["answer_form"]
+    assert "hostnames" in SYSTEM_PROMPT.lower()
+
+
 def test_prompt_is_compact_and_clips_long_passages():
     long = "word " * 400
     retrieval = RetrievalResult(
@@ -118,10 +150,13 @@ def test_prompt_is_compact_and_clips_long_passages():
         passages=[chunk],
     )
     source = build_source_payload(retrieval)
-    assert len(source["passage"]) <= 500
+    # Soft-clip at ingest chunk ceiling (not the old 500-char prompt budget).
+    from app.corpus.chunk import CHUNK_MAX_CHARS
+
+    assert len(source["passage"]) <= CHUNK_MAX_CHARS
     messages = build_messages("What is ELSS lock-in?", retrieval)
     assert messages[0]["content"] == SYSTEM_PROMPT
-    assert len(messages[0]["content"]) < 400
+    assert len(messages[0]["content"]) < 700
     # Compact JSON separators (no spaces after :/,).
     assert ": " not in messages[1]["content"]
 
@@ -134,6 +169,8 @@ def test_completion_token_budget_prefers_small_for_attributes():
 
 
 def test_groq_client_success_and_uses_json_object(monkeypatch):
+    from app.answer.llm import TokenUsage
+
     calls: list[dict] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -157,7 +194,12 @@ def test_groq_client_success_and_uses_json_object(monkeypatch):
                         )
                     }
                 }
-            ]
+            ],
+            "usage": {
+                "prompt_tokens": 231,
+                "completion_tokens": 77,
+                "total_tokens": 308,
+            },
         }
         return httpx.Response(200, json=body)
 
@@ -181,7 +223,25 @@ def test_groq_client_success_and_uses_json_object(monkeypatch):
         "HDFC Mid Cap Fund Direct Growth: the total expense ratio is 0.73%."
     ]
     assert len(calls) == 1
+    assert client.last_token_usage == TokenUsage(
+        prompt_tokens=231, completion_tokens=77, total_tokens=308
+    )
     client.close()
+
+
+def test_token_usage_from_response_usage():
+    from app.answer.llm import TokenUsage
+
+    assert TokenUsage.from_response_usage(None) is None
+    assert TokenUsage.from_response_usage({}) is None
+    usage = TokenUsage.from_response_usage(
+        {"prompt_tokens": 10, "completion_tokens": 5}
+    )
+    assert usage == TokenUsage(prompt_tokens=10, completion_tokens=5, total_tokens=15)
+    summed = usage.adding(
+        TokenUsage(prompt_tokens=2, completion_tokens=1, total_tokens=3)
+    )
+    assert summed.total_tokens == 18
 
 
 def test_groq_client_retries_429_then_succeeds():

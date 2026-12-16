@@ -42,9 +42,55 @@ class LLMResponseError(LLMError):
     """Model returned unusable content after repair."""
 
 
+@dataclass(frozen=True)
+class TokenUsage:
+    """Prompt / completion counts from a provider ``usage`` object when present."""
+
+    prompt_tokens: int
+    completion_tokens: int
+    total_tokens: int
+
+    @classmethod
+    def from_response_usage(cls, usage: dict[str, Any] | None) -> TokenUsage | None:
+        """Parse Groq/OpenAI ``usage``; return None when counts are missing."""
+        if not usage:
+            return None
+        try:
+            prompt = int(usage.get("prompt_tokens") or 0)
+            completion = int(usage.get("completion_tokens") or 0)
+        except (TypeError, ValueError):
+            return None
+        total_raw = usage.get("total_tokens")
+        if total_raw is None:
+            total = prompt + completion
+        else:
+            try:
+                total = int(total_raw)
+            except (TypeError, ValueError):
+                total = prompt + completion
+        if prompt == 0 and completion == 0 and total == 0:
+            return None
+        return cls(
+            prompt_tokens=prompt,
+            completion_tokens=completion,
+            total_tokens=total,
+        )
+
+    def adding(self, other: TokenUsage | None) -> TokenUsage:
+        if other is None:
+            return self
+        return TokenUsage(
+            prompt_tokens=self.prompt_tokens + other.prompt_tokens,
+            completion_tokens=self.completion_tokens + other.completion_tokens,
+            total_tokens=self.total_tokens + other.total_tokens,
+        )
+
+
 @runtime_checkable
 class LLMClient(Protocol):
     """Minimal surface used by the answer service."""
+
+    last_token_usage: TokenUsage | None
 
     def generate_sentences(
         self,
@@ -113,6 +159,8 @@ class FakeLLMClient:
     sentences: list[str] = field(default_factory=list)
     error: Exception | None = None
     calls: list[dict[str, Any]] = field(default_factory=list)
+    usage_per_call: TokenUsage | None = None
+    last_token_usage: TokenUsage | None = None
 
     def generate_sentences(
         self,
@@ -128,6 +176,7 @@ class FakeLLMClient:
                 "max_tokens": max_tokens,
             }
         )
+        self.last_token_usage = self.usage_per_call
         if self.error is not None:
             raise self.error
         return list(self.sentences)
@@ -142,6 +191,7 @@ class GroqLLMClient:
     model: str
     timeout_seconds: float = 20.0
     max_tokens: int = 300
+    last_token_usage: TokenUsage | None = None
     _client: httpx.Client | None = field(default=None, repr=False)
 
     @classmethod
@@ -182,7 +232,9 @@ class GroqLLMClient:
     def __exit__(self, *args: object) -> None:
         self.close()
 
-    def _post_chat(self, messages: list[dict[str, str]], *, max_tokens: int) -> str:
+    def _post_chat(
+        self, messages: list[dict[str, str]], *, max_tokens: int
+    ) -> tuple[str, TokenUsage | None]:
         # gpt-oss spends completion budget on hidden reasoning; without a low
         # effort hint, json_object mode often hits max_tokens before valid JSON.
         body: dict[str, Any] = {
@@ -221,7 +273,10 @@ class GroqLLMClient:
                 raise LLMResponseError(f"unexpected LLM response shape: {exc}") from exc
             if not isinstance(content, str):
                 raise LLMResponseError("message content is not a string")
-            return content
+            usage = TokenUsage.from_response_usage(
+                data.get("usage") if isinstance(data, dict) else None
+            )
+            return content, usage
 
         raise LLMTransportError(f"LLM request failed after retry: {last_error}")
 
@@ -232,6 +287,7 @@ class GroqLLMClient:
         *,
         max_tokens: int | None = None,
     ) -> list[str]:
+        self.last_token_usage = None
         budget = max_tokens
         if budget is None:
             budget = completion_token_budget(
@@ -239,9 +295,12 @@ class GroqLLMClient:
                 configured_max=self.max_tokens,
             )
         messages = build_messages(question, retrieval)
-        content = self._post_chat(messages, max_tokens=budget)
+        content, usage = self._post_chat(messages, max_tokens=budget)
+        accumulated = usage
         try:
-            return parse_model_content(content)
+            sentences = parse_model_content(content)
+            self.last_token_usage = accumulated
+            return sentences
         except LLMResponseError as first_error:
             # One repair call with the parser error (architecture §6.8).
             repair = build_repair_messages(
@@ -252,10 +311,19 @@ class GroqLLMClient:
             )
             # Keep repair completions tiny — only need a short JSON object.
             repair_budget = min(budget, 160)
-            repaired = self._post_chat(repair, max_tokens=repair_budget)
+            repaired, repair_usage = self._post_chat(
+                repair, max_tokens=repair_budget
+            )
+            if accumulated is None:
+                accumulated = repair_usage
+            else:
+                accumulated = accumulated.adding(repair_usage)
             try:
-                return parse_model_content(repaired)
+                sentences = parse_model_content(repaired)
+                self.last_token_usage = accumulated
+                return sentences
             except LLMResponseError as second_error:
+                self.last_token_usage = accumulated
                 raise LLMResponseError(
                     f"JSON repair failed: {second_error}"
                 ) from second_error

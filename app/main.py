@@ -15,6 +15,7 @@ from app.answer.llm import LLMClient
 from app.api import ask as ask_api
 from app.api import meta as meta_api
 from app.api.meta import HealthResponse
+from app.api.rate_limit import InMemoryRateLimiter
 from app.config import Settings
 from app.corpus.embed import Embedder
 from app.corpus.store import CorpusInvalidError, CorpusMissingError, CorpusStore
@@ -42,6 +43,10 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.settings = resolved_settings
         app.state.llm = llm
+        app.state.ask_rate_limiter = InMemoryRateLimiter(
+            max_requests=resolved_settings.rate_limit_ask_max_requests,
+            window_seconds=resolved_settings.rate_limit_ask_window_seconds,
+        )
         if store is not None:
             app.state.store = store
         else:

@@ -137,7 +137,11 @@ def service_store(tmp_path: Path) -> ServiceStore:
         ),
         _chunk(
             "capital-gains-statement:how-to-download-it",
-            "Download the capital gains statement from the registrar or AMC website.",
+            (
+                "Download the capital gains statement from the AMC portal "
+                "or through the CAMS and KFintech registrar portals using "
+                "the steps published on this page."
+            ),
             source_url=STATEMENT_URL,
             title="AMFI statements",
             embedder=embedder,
@@ -223,11 +227,13 @@ def test_performance_fixed_no_llm(service_store: ServiceStore):
     assert llm.calls == []
 
 
-def test_attribute_uses_model_when_guard_passes(service_store: ServiceStore):
-    sentence = (
-        "HDFC Mid Cap Fund Direct Growth: the total expense ratio is 0.73%."
+def test_attribute_skips_llm_when_key_configured(service_store: ServiceStore):
+    """Phase 10C: Path A uses the fact-row template even with a configured LLM."""
+    llm = FakeLLMClient(
+        sentences=[
+            "HDFC Mid Cap Fund Direct Growth: the total expense ratio is 0.73%."
+        ]
     )
-    llm = FakeLLMClient(sentences=[sentence])
     outcome = answer_question(
         "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?",
         service_store,
@@ -236,18 +242,20 @@ def test_attribute_uses_model_when_guard_passes(service_store: ServiceStore):
     )
     assert outcome.body.type == "answer"
     assert outcome.body.intent == "factual"
-    assert outcome.sentence_source == "model"
-    assert outcome.body.sentences == [sentence]
+    assert outcome.sentence_source == "template"
     assert outcome.body.citation.url == MID_URL
     assert "0.73%" in outcome.body.text
-    assert len(llm.calls) == 1
-    assert llm.calls[0]["max_tokens"] == 160  # attribute budget
+    assert "HDFC Mid Cap Fund Direct Growth" in outcome.body.text
+    assert outcome.body.disclaimer
+    assert outcome.body.footer.startswith("Last updated from sources:")
+    assert llm.calls == []
+    assert outcome.token_usage is None
 
 
-def test_attribute_falls_back_to_template_on_guard_failure(
+def test_attribute_ignores_bad_model_payload_without_calling(
     service_store: ServiceStore,
 ):
-    # Invented number not in the Mid Cap source payload.
+    """Configured LLM is never consulted for template-supported attributes."""
     llm = FakeLLMClient(
         sentences=["HDFC Mid Cap Fund Direct Growth expense ratio is 9.99%."]
     )
@@ -261,6 +269,7 @@ def test_attribute_falls_back_to_template_on_guard_failure(
     assert "0.73%" in outcome.body.text
     assert "9.99%" not in outcome.body.text
     assert outcome.body.citation.url == MID_URL
+    assert llm.calls == []
 
 
 def test_min_lumpsum_uses_template_not_model(service_store: ServiceStore):
@@ -273,6 +282,22 @@ def test_min_lumpsum_uses_template_not_model(service_store: ServiceStore):
     )
     assert outcome.sentence_source == "template"
     assert outcome.body.text == "Yes. The minimum amount is ₹100."
+    assert llm.calls == []
+
+
+def test_category_uses_template_not_model(service_store: ServiceStore):
+    llm = FakeLLMClient(sentences=["should not run"])
+    outcome = answer_question(
+        "What is the scheme category of HDFC Mid Cap?",
+        service_store,
+        _settings(),
+        llm=llm,
+    )
+    assert outcome.sentence_source == "template"
+    assert outcome.body.type == "answer"
+    assert "scheme category" in outcome.body.text
+    assert "mid cap" in outcome.body.text.lower()
+    assert outcome.body.citation.url == MID_URL
     assert llm.calls == []
 
 
@@ -303,13 +328,21 @@ def test_scheme_lock_in_not_elss(service_store: ServiceStore):
         llm=llm,
     )
     assert outcome.body.intent == "factual"
+    assert outcome.sentence_source == "template"
+    assert "None" in outcome.body.text
     assert outcome.body.citation.url == MID_URL
     assert "elss" not in outcome.body.citation.url.lower()
+    assert llm.calls == []
 
 
 def test_elss_general_uses_model(service_store: ServiceStore):
+    from app.answer.llm import TokenUsage
+
     llm = FakeLLMClient(
-        sentences=["ELSS funds have a lock-in period of 3 years from allotment."]
+        sentences=["ELSS funds have a lock-in period of 3 years from allotment."],
+        usage_per_call=TokenUsage(
+            prompt_tokens=100, completion_tokens=20, total_tokens=120
+        ),
     )
     outcome = answer_question(
         "What is the ELSS lock-in period?",
@@ -321,6 +354,25 @@ def test_elss_general_uses_model(service_store: ServiceStore):
     assert outcome.sentence_source == "model"
     assert outcome.body.citation.url == ELSS_URL
     assert "3" in outcome.body.text
+    assert len(llm.calls) == 1
+    assert outcome.token_usage is not None
+    assert outcome.token_usage.total_tokens == 120
+
+
+def test_objective_still_calls_llm(service_store: ServiceStore):
+    llm = FakeLLMClient(
+        sentences=["The Scheme invests predominantly in mid-cap stocks."]
+    )
+    outcome = answer_question(
+        "What is the investment objective of HDFC Mid Cap?",
+        service_store,
+        _settings(),
+        llm=llm,
+    )
+    assert outcome.sentence_source == "model"
+    assert len(llm.calls) == 1
+    assert llm.calls[0]["target"] == "objective"
+    assert "mid-cap" in outcome.body.text.lower()
 
 
 def test_elss_guard_failure_returns_unsupported(service_store: ServiceStore):
@@ -334,6 +386,7 @@ def test_elss_guard_failure_returns_unsupported(service_store: ServiceStore):
     assert outcome.body.intent == "unsupported"
     assert outcome.body.type == "refusal"
     assert outcome.sentence_source is None
+    assert len(llm.calls) == 1
 
 
 def test_general_without_llm_raises_502_path(service_store: ServiceStore):
@@ -394,4 +447,6 @@ def test_outcome_omits_sentence_source_from_public_body(service_store: ServiceSt
     assert isinstance(outcome, AskOutcome)
     public = outcome.body.to_dict()
     assert "sentence_source" not in public
-    assert outcome.sentence_source == "model"
+    assert "token_usage" not in public
+    assert outcome.sentence_source == "template"
+    assert llm.calls == []

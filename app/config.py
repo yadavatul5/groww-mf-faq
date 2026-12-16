@@ -40,6 +40,10 @@ class Settings(BaseSettings):
 
     question_max_chars: int = Field(default=500, ge=3)
 
+    # POST /api/ask abuse guard (in-memory, per process — see architecture §13).
+    rate_limit_ask_max_requests: int = Field(default=10, ge=1)
+    rate_limit_ask_window_seconds: float = Field(default=60, gt=0)
+
     @field_validator(
         "llm_base_url",
         "llm_api_key",
