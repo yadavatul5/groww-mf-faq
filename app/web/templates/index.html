@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HDFC Mutual Fund FAQ</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="canvas app-shell">
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-lockup" href="/" aria-label="HDFC Mutual Fund FAQ home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="material-symbols-outlined">account_balance</span>
+        </span>
+        <span class="brand-title-compact">HDFC Mutual Fund FAQ</span>
+      </a>
+
+      <div class="top-bar-actions">
+        <span class="facts-pill">
+          <span class="facts-pill-full">Facts-only</span>
+          <span class="facts-pill-short">Facts</span>
+        </span>
+        <span class="refresh-line" title="Latest fact-row as-of from the corpus">
+          <span class="refresh-dot" aria-hidden="true"></span>
+          <span class="refresh-full">{{ corpus_as_of_label }}</span>
+          <span class="refresh-short">{{ corpus_as_of_label }}</span>
+        </span>
+        <button id="clear-btn" type="button" class="ghost-pill" hidden>
+          <span class="clear-label-full">Clear</span>
+          <span class="clear-label-short">Clear</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="column">
+    <main id="thread-list" class="thread-list" aria-live="polite">
+      <div id="empty-state" class="empty-state">
+        <div class="hero">
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-orb">
+              <svg class="hero-rings" viewBox="0 0 220 220" fill="none">
+                <circle cx="110" cy="110" r="96" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.25"/>
+                <circle cx="110" cy="110" r="72" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.25" stroke-dasharray="4 6"/>
+                <circle cx="110" cy="110" r="48" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
+                <path d="M110 38v28M110 154v28M38 110h28M154 110h28" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="hero-core">
+                <span class="material-symbols-outlined">verified</span>
+              </span>
+            </div>
+            <div class="hero-float hero-float--a">
+              <span class="material-symbols-outlined">percent</span>
+              ER
+            </div>
+            <div class="hero-float hero-float--b">
+              <span class="material-symbols-outlined">payments</span>
+              NAV
+            </div>
+            <div class="hero-float hero-float--c">
+              <span class="material-symbols-outlined">inventory_2</span>
+              Hold
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <h1 class="brand-title">HDFC Mutual Fund FAQ</h1>
+            <p id="welcome" class="welcome">{{ welcome }}</p>
+          </div>
+        </div>
+
+        <section class="examples-idle" aria-label="Example questions">
+          <h2 class="examples-heading">Try some factual questions</h2>
+          <div id="example-chips" class="example-cards">
+            {% for card in example_cards %}
+            <button
+              type="button"
+              class="example-chip example-card"
+              data-question="{{ card.question }}"
+            >
+              <span class="example-card-icon-wrap" aria-hidden="true">
+                <span class="material-symbols-outlined">{{ card.icon }}</span>
+              </span>
+              <span class="example-card-copy">
+                <span class="example-card-title">{{ card.question }}</span>
+              </span>
+              <span class="example-card-arrow" aria-hidden="true">→</span>
+            </button>
+            {% endfor %}
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <div id="compact-examples" class="compact-examples" hidden>
+        <span class="compact-label compact-label-full">Try</span>
+        <span class="compact-label compact-label-short">Try</span>
+        {% for card in example_cards %}
+        <button
+          type="button"
+          class="example-chip compact-chip"
+          data-question="{{ card.question }}"
+        >{{ card.short }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="composer-desk">
+        <div class="composer-desk-head">
+          <p class="regulatory-note" role="note">
+            <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+            <span class="regulatory-note-text">
+              <span class="regulatory-note-label">Strict Regulatory Sandbox:</span>
+              No speculative commentary, no portfolio tracking, and zero investment advice.
+            </span>
+          </p>
+          <span id="char-count" class="char-count">0 / {{ question_max_chars }}</span>
+        </div>
+
+        <div class="composer-card">
+          <form id="faq-form" class="ask-form" novalidate>
+            <label class="ask-field">
+              <span class="sr-only">Ask a factual question</span>
+              <input
+                id="faq-input"
+                name="question"
+                type="text"
+                maxlength="{{ question_max_chars }}"
+                autocomplete="off"
+                placeholder="Ask a factual question (e.g., TER, benchmark, exit load)…"
+                data-max-chars="{{ question_max_chars }}"
+              >
+            </label>
+            <div class="ask-aside">
+              <button id="ask-btn" type="submit" class="ask-btn" aria-label="Ask">
+                <span id="ask-spinner" class="material-symbols-outlined ask-spinner" hidden aria-hidden="true">progress_activity</span>
+                <span id="ask-btn-label" class="ask-btn-label-full">Ask</span>
+                <span class="material-symbols-outlined ask-btn-icon" aria-hidden="true">send</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="composer-foot">
+        <span class="composer-lock">
+          <span class="composer-lock-full">No PAN or folio details. {{ disclaimer }}</span>
+          <span class="composer-lock-short">{{ disclaimer }}</span>
+        </span>
+        <span class="session-only">Session only</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

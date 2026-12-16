@@ -1,0 +1,48 @@
+# Committed allowlist and scheme registry.
+# Scheme facts are fetched and cited from Groww Direct Growth pages.
+# SEBI / AMFI pages remain for ELSS lock-in and capital-gains statement topics.
+
+schemes:
+  - id: hdfc-mid-cap
+    display_name: HDFC Mid Cap Fund Direct Growth
+    groww_url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    source_url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    citation_label: Groww — HDFC Mid Cap Fund Direct Growth
+
+  - id: hdfc-small-cap
+    display_name: HDFC Small Cap Fund Direct Growth
+    groww_url: https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+    source_url: https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+    citation_label: Groww — HDFC Small Cap Fund Direct Growth
+
+  - id: hdfc-large-cap
+    display_name: HDFC Large Cap Fund Direct Growth
+    groww_url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+    source_url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+    citation_label: Groww — HDFC Large Cap Fund Direct Growth
+
+  - id: hdfc-silver-etf-fof
+    display_name: HDFC Silver ETF FoF Direct Growth
+    groww_url: https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth
+    source_url: https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth
+    citation_label: Groww — HDFC Silver ETF FoF Direct Growth
+
+  - id: hdfc-multi-cap
+    display_name: HDFC Multi Cap Fund Direct Growth
+    groww_url: https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth
+    source_url: https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth
+    citation_label: Groww — HDFC Multi Cap Fund Direct Growth
+
+documents:
+  - id: elss-lock-in
+    url: https://investor.sebi.gov.in/elss.html
+    title: SEBI — Equity Linked Savings Scheme (ELSS)
+
+  - id: capital-gains-statement
+    url: https://www.mutualfundssahihai.com/en/how-get-capital-gain-statement-mutual-funds
+    title: AMFI — How to get a capital gains statement
+
+fixed_links:
+  - id: refusal-education
+    url: https://investor.sebi.gov.in/understanding_mf.html
+    title: SEBI — Understanding Mutual Funds

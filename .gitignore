@@ -1,0 +1,23 @@
+.env
+.venv/
+
+# Design exports (not needed at runtime)
+stitch_hdfc_mutual_fund_faq/
+stitch_hdfc_mutual_fund_faq 2/
+.uvtool/
+.pythons/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Ingest artifacts (sources.yaml stays tracked).
+# GitHub Actions corpus-refresh force-adds facts/chunks/meta/chroma on success;
+# data/raw/ stays local-only.
+data/raw/
+data/facts.parquet
+data/chunks.parquet
+data/chroma_db/
+data/corpus.meta.json

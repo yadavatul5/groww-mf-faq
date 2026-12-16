@@ -1,0 +1,102 @@
+# Offline corpus refresh against Groww / SEBI / AMFI allowlisted pages.
+# - Weekdays 19:00 IST (13:30 UTC): daily mode — update facts (NAV/AUM/attrs);
+#   re-embed + Chroma only when holdings/document chunk text changed.
+# - Sundays 19:00 IST (13:30 UTC): weekly mode — always re-embed and reindex.
+#
+# On success, force-adds refreshed corpus artifacts (gitignored locally) and
+# commits them so deploys/clones pick up the latest snapshot. Raw HTML stays
+# uncommitted.
+
+name: Corpus refresh
+
+on:
+  schedule:
+    # Mon–Fri 19:00 IST = 13:30 UTC
+    - cron: "30 13 * * 1-5"
+    # Sunday 19:00 IST = 13:30 UTC
+    - cron: "30 13 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Refresh mode
+        required: true
+        type: choice
+        options:
+          - daily
+          - weekly
+        default: daily
+
+permissions:
+  contents: write
+
+concurrency:
+  group: corpus-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve refresh mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+          elif [ "${{ github.event.schedule }}" = "30 13 * * 0" ]; then
+            MODE="weekly"
+          else
+            MODE="daily"
+          fi
+          echo "mode=${MODE}" >> "$GITHUB_OUTPUT"
+          echo "Resolved mode: ${MODE}"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package (+ Playwright for SPA-thin pages)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[render]"
+          playwright install --with-deps chromium
+
+      - name: Refresh corpus
+        env:
+          # Avoid picking up a local .env; refresh is network + filesystem only.
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python -m app.corpus.refresh \
+            --mode "${{ steps.mode.outputs.mode }}"
+
+      - name: Commit refreshed corpus (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Artifacts are gitignored for local/dev; force-add for the scheduled snapshot.
+          git add -f data/facts.parquet data/chunks.parquet data/corpus.meta.json
+          if [ -d data/chroma_db ]; then
+            git add -f data/chroma_db
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No corpus changes to commit."
+            exit 0
+          fi
+
+          MODE="${{ steps.mode.outputs.mode }}"
+          git commit -m "$(cat <<EOF
+          chore(corpus): ${MODE} refresh from allowlisted sources
+
+          Scheduled ${MODE} refresh of facts.parquet / chunks / Chroma.
+          NAV and attribute fields update on the daily path; holdings and
+          document chunks reindex when text changes or on the weekly force pass.
+          EOF
+          )"
+          git push

@@ -1,0 +1,23 @@
+# Blueprint for Render free web service.
+# Secrets (LLM_API_KEY) are set in the dashboard / CLI — not committed here.
+services:
+  - type: web
+    name: groww-mf-faq
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_TIMEOUT_SECONDS
+        value: "20"
+      - key: LLM_MAX_TOKENS
+        value: "512"
+      - key: LLM_API_KEY
+        sync: false
+      - key: FASTEMBED_CACHE_PATH
+        value: /app/.fastembed_cache

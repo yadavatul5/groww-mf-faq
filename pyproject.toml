@@ -1,0 +1,52 @@
+[project]
+name = "groww-mf-faq"
+version = "0.1.0"
+description = "Facts-only mutual fund FAQ assistant for five HDFC Direct Growth schemes."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "polars",
+    "pydantic",
+    "pydantic-settings",
+    "httpx",
+    "jinja2",
+    "pyyaml",
+    "trafilatura",
+    "beautifulsoup4",
+    "numpy",
+    "fastembed",
+    "chromadb",
+]
+
+[project.optional-dependencies]
+render = [
+    "playwright",
+]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["web/templates/*", "web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
