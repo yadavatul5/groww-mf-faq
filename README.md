@@ -45,7 +45,7 @@ question
 - **Chunks mirror:** `data/chunks.parquet` is an optional audit copy; request-path retrieval does **not** scan Parquet with NumPy.
 - No LangChain / LlamaIndex. The request path does not fetch the web.
 
-See [architecture.md](./architecture.md) and [implementation-plan.md](./implementation-plan.md).
+See [architecture.md](./documents/architecture.md) and [implementation-plan.md](./documents/implementation-plan.md).
 
 ## Setup
 

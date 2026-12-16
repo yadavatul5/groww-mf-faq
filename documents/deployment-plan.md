@@ -2,7 +2,7 @@
 
 Deploy the facts-only HDFC Mutual Fund FAQ as a **single FastAPI + Uvicorn process** with a **baked-in offline corpus**. The ask path never fetches Groww / SEBI / AMFI; freshness comes from the existing GitHub Actions corpus refresh, then a redeploy or restart so the process reloads Parquet + Chroma.
 
-Related docs: [README.md](./README.md), [architecture.md](./architecture.md), [`.github/workflows/corpus-refresh.yml`](./.github/workflows/corpus-refresh.yml).
+Related docs: [README.md](../README.md), [architecture.md](./architecture.md), [`.github/workflows/corpus-refresh.yml`](../.github/workflows/corpus-refresh.yml).
 
 ---
 
@@ -103,7 +103,7 @@ Ensure the deploy branch includes the force-added artifacts (after a successful 
 
 ### 4.2 Config
 
-Copy from [`.env.example`](./.env.example). Production minimum:
+Copy from [`.env.example`](../.env.example). Production minimum:
 
 | Variable | Required? | Production guidance |
 | --- | --- | --- |
@@ -249,7 +249,7 @@ Put TLS termination on the platform or reverse proxy (Caddy / nginx). No app-lev
 
 ## 8. Corpus refresh ↔ production loop
 
-Existing schedule ([`corpus-refresh.yml`](./.github/workflows/corpus-refresh.yml)):
+Existing schedule ([`corpus-refresh.yml`](../.github/workflows/corpus-refresh.yml)):
 
 | When | Mode | Effect |
 | --- | --- | --- |

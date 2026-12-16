@@ -6,6 +6,8 @@ services:
     runtime: docker
     plan: free
     region: oregon
+    dockerfilePath: ./documents/Dockerfile
+    dockerContext: .
     healthCheckPath: /health
     autoDeploy: true
     envVars:
