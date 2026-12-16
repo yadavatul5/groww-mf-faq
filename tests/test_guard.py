@@ -204,6 +204,18 @@ def test_guard_sentences_happy_path():
     assert result.ok
 
 
+def test_template_sentence_exit_load_strips_redundant_prefix():
+    fact = _fact(
+        exit_load="Exit load of 1% if redeemed within 1 year",
+    )
+    text = template_sentence(fact, "exit_load")
+    assert text == (
+        "HDFC Mid Cap Fund Direct Growth: the exit load is "
+        "1% if redeemed within 1 year."
+    )
+    assert "exit load is Exit load" not in text
+
+
 def test_template_sentence_expense_ratio():
     fact = _fact()
     text = template_sentence(fact, "expense_ratio")

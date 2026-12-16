@@ -132,6 +132,10 @@ ATTRIBUTE_LABELS: dict[str, str] = {
     "category": "the scheme category",
 }
 
+# Groww/excerpt text often already starts with "Exit load of …"; strip that
+# so templates do not read "the exit load is Exit load of …".
+_EXIT_LOAD_VALUE_PREFIX_RE = re.compile(r"(?i)^exit\s*loads?\s*(?:of|:)?\s*")
+
 
 @dataclass(frozen=True)
 class GuardResult:
@@ -416,7 +420,12 @@ def format_attribute_value(fact: FactRow, attribute: str) -> str:
     if attribute == "expense_ratio":
         return fact.expense_ratio
     if attribute == "exit_load":
-        return fact.exit_load
+        value = _EXIT_LOAD_VALUE_PREFIX_RE.sub("", fact.exit_load.strip()).strip()
+        if not value:
+            return fact.exit_load.strip()
+        if value[0].islower():
+            value = value[0].upper() + value[1:]
+        return value
     if attribute == "min_sip":
         return f"₹{fact.min_sip_inr}"
     if attribute == "min_lumpsum":

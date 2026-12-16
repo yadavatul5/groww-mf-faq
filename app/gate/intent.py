@@ -146,7 +146,15 @@ _SCHEME_ATTRIBUTE_PHRASES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     (
         "riskometer",
-        ("riskometer", "risk level"),
+        (
+            "riskometer",
+            "risk level",
+            "risk rating",
+            "how risky",
+            "how much risk",
+            "what is the risk",
+            "risky",
+        ),
     ),
     (
         "benchmark",

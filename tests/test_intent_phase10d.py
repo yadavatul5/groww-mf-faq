@@ -99,6 +99,13 @@ def test_scheme_category_maps_to_category_not_objective():
     assert schemes == ["hdfc-small-cap"]
 
 
+def test_how_risky_maps_to_riskometer():
+    intent, schemes = _classify("How risky is HDFC Small Cap Fund?")
+    assert intent.name == "factual"
+    assert intent.target == "riskometer"
+    assert schemes == ["hdfc-small-cap"]
+
+
 def test_regular_plan_and_idcw_unsupported():
     intent, _ = _classify("What is the regular plan expense ratio of HDFC Mid Cap?")
     assert intent.name == "unsupported"
