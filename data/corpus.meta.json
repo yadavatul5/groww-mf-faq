@@ -1,12 +1,12 @@
 {
-  "built_at": "2026-12-24T19:37:43.721888Z",
+  "built_at": "2026-12-25T19:31:43.522618Z",
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "fact_count": 5,
   "chunk_count": 88,
   "chroma_path": "data/chroma_db",
   "chroma_collection": "mf_faq_chunks",
-  "last_facts_refresh_at": "2026-12-24T19:37:43.721888Z",
+  "last_facts_refresh_at": "2026-12-25T19:31:43.522618Z",
   "last_chunks_reindex_at": "2026-12-24T19:37:43.721888Z",
   "last_refresh_mode": "daily",
-  "refresh_skipped_embed": false
+  "refresh_skipped_embed": true
 }
